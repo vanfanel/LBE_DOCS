@@ -10558,6 +10558,9 @@ Para seleccionar la calidad:
 1) Vemos las calidades disponibles con: yt-dlp -F <URL>
 2) Seleccionamos la calidad que queramos con: yt-dlp -f<NÚMERO DE CALIDAD> <URL>
 
+Para actualizar yt-dlp:
+python3 -m pip install -U "yt-dlp[default,deno]"
+
 MPS-YOUTUBE: CÓMO HACER QUE FUNCIONE EN RASPBIAN (Y EN GENERAL)
 ===============================================================
 
