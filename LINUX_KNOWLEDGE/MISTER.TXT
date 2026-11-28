@@ -1522,8 +1522,8 @@ wget https://raw.githubusercontent.com/mrchrisster/mister_cdi_vcd_creator/refs/h
 python3 -m pip install -U "yt-dlp[default,deno]"
 ----Miramos los formatos del vídeo:
 yt-dlp --ignore-config -F <URL_DEL_VÍDEO>
-----Nos bajamos la versión que queramos, seleccionándola por número:
-yt-dlp --ignore-config -f <NÚMERO_DE_FORMATO> <URL_DEL_VÍDEO>
+----Nos bajamos la versión que queramos, seleccionándola por ID:
+yt-dlp --ignore-config -f <ID_DE_LA_VERSIÓN> <URL_DEL_VÍDEO>
 
 		MÉTODO ANTIGUO Y TEDIOSO
 
