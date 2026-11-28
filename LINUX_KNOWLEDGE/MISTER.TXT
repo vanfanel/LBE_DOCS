@@ -1509,6 +1509,9 @@ sudo apt-get install ffmpeg mjpegtools vcdimager mame-tools --no-install-recomme
 mkdir -p ~/mister_cdi_vcd_creator
 cd ~/mister_cdi_vcd_creator
 
+--Nos bajamos, en el mismo directorio que el script, este fichero que también hay que tener:
+wget https://github.com/mrchrisster/mister_cdi_vcd_creator/raw/refs/heads/main/MISTRVCD.APP
+
 --Nos bajamos el script y le damos permisos de ejecución:
 wget https://raw.githubusercontent.com/mrchrisster/mister_cdi_vcd_creator/refs/heads/main/batch_vcd_creator.sh
 chmod +x batch_vcd_creator.sh 
