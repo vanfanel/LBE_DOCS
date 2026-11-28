@@ -837,7 +837,8 @@ JST permite también ejecutar en PAL/NTSC los juegos, con el tooltype PAL o NTSC
 Y luego, los juegos que tengan una banda gruesa abajo ponlos en NTSC y los que estando en PAL ocupen la pantalla completa,
 ejecútalos en PAL.
 
-CONSEJOS GENERALES PARA INSTALAR JUEGOS EN DISCO DURO EVITANDO USAR INSTALACIONES WHDLOAD:
+	CONSEJOS GENERALES PARA INSTALAR JUEGOS EN DISCO DURO EVITANDO USAR INSTALACIONES WHDLOAD:
+
 -Mira en HOL (https://hol.abime.net) si el juego tiene instalador, o si hay notas sobre su instalación a mano.
  Si tiene instalador nativo o se puede instalar a mano, mira a ver si el juego tiene versiones crackeadas
  en http://ftp.grandis.nu/turran/FTP/TOSEC/Games/Commodore Amiga - Games - [ADF]
@@ -848,11 +849,12 @@ CONSEJOS GENERALES PARA INSTALAR JUEGOS EN DISCO DURO EVITANDO USAR INSTALACIONE
 -Si no, busca un instalador nativo casro en http://ftp.grandis.nu/turran/FTP/Retroplay%20WHDLoad%20Packs/Commodore_Amiga_-_HD_Loaders_-_Games/ 
 -Si no, ya te toca tirar de JST para cargar los slaves de WHDLOAD.
 
-PARA QUE VAYAN LOS JUEGOS DE WHDLOAD EN VERSIÓN NTSC:
+	PARA QUE VAYAN LOS JUEGOS DE WHDLOAD EN VERSIÓN NTSC:
+
 Ve a Storage:Monitors y arrastra el monitor NTSC a Devs:Monitors, y pon el chipset ECS (el OCS-A500 no cambia
 entre PAL y NTSC al vuelo).
 
-PARA QUE SE VEAN LOS ICONOS DE WHLOAD:
+	PARA QUE SE VEAN LOS ICONOS DE WHLOAD:
 
 OPCIÓN 1: INSTALAR NEWICONS
 Nos lo bajamos de https://aminet.net/package/util/wb/NewIcons46, extraemos, copiamos C/Newicons a C:,
@@ -870,6 +872,11 @@ RemLib >NIL: icon.library
 
 ...Eso descargará la icon.library de la ROM y hará que se cargue Libs:icon.library.
 Reinicia y ya debería verse los iconos de los juegos de WHDLoad sin problema.
+
+	PARA QUE SE PUEDAN SELECCIONAR LOS PRESETS DE A500, A600 y A1200 EN EN MENÚ DEL CORE
+
+Tenemos que tener los siguientes archivos en /media/fat/games/Amiga: 
+A500.rom (34.005), A600 (37.350), A1200 (40.068)
 
 UN STARTUP-SEQUENCE MÍNIMO PARA TINYLAUNCHER (ideal para sistemas con poca memoria)
 
