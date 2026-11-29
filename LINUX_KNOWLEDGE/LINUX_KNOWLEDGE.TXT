@@ -11956,13 +11956,27 @@ LD_LIBRARY_PATH=./ ./hotspot
 SALTARSE LOS BLOQUEOS DE LA MIERDA DEL FÚTBOL (LA AFICIÓN POR EL FÚTBOL SIGUE SIENDO UN PERFECTO DETECTOR DE RETRASADOS MENTALES)
 =================================================================================================================================
 
-Instalando Cloudflare WARP, que se hace así:
+--Instalamos Cloudflare WARP, que se hace así:
 
 curl -fsSL https://pkg.cloudflareclient.com/pubkey.gpg | sudo gpg --yes --dearmor --output /usr/share/keyrings/cloudflare-warp-archive-keyring.gpg
 
 echo "deb [signed-by=/usr/share/keyrings/cloudflare-warp-archive-keyring.gpg] https://pkg.cloudflareclient.com/ trixie main" | sudo tee /etc/apt/sources.list.d/cloudflare-client.list
 
 sudo apt install cloudflare-warp
+
+--Comprobamos que está funcionando. Para ello hacemos:
+curl https://www.cloudflare.com/cdn-cgi/trace
+...Y entre los resultados deberíamos ver: warp=on
+Si no es así, hacemos:
+
+warp-cli registration new
+warp-cli mode warp+doh
+
+Y activamos el túnel:
+warp-cli connect
+
+Y para desactivarlo:
+warp-cli disconnect
 
 DAYTONA USA XBLA RECOMP EN GNU/LINUX
 ====================================
