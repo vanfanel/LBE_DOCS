@@ -9,18 +9,38 @@ sudo fatsort /dev/sda
 COMPILAR EL CORE DE GAMEBOY DE LA CHROMATIC
 ===========================================
 
---Nos bajamos el Gowin EDA de WINDOWS V1.9.12.03 (la versión de Linux es un dolor con QT y basura así que no funciona en Debian
-  por rollos de Wayland) de aquí: https://www.gowinsemi.com/en/support/download_eda/
+--Nos bajamos el Gowin EDA de WINDOWS V1.9.12.03, que es la de referencia para los sources actuales,
+  o la V1.9.12.04 que también compila bien.
+  La versión de Linux es un dolor con QT y basura así que no funciona en Debian
+  por rollos de Wayland, así que ni lo andes intentando.
+  Se descarga de aquí: https://www.gowinsemi.com/en/support/download_eda/
   
   También vamos a necesitar una licencia que se solicita gratis en: https://www.gowinsemi.com/en/support/license
   Necesitarás la MAC de la WIFI del PC, que se obtiene con: ip link show
   ...Pero ya tienes una en el correo que vale durante un año, luego hay que solicitar otra.
   Es un fichero .lic, tenlo a mano.
-  
+
+	COMPILACIÓN USANDO LA CONSOLA DE COMANDOS Y EL SCRIPT DE COMPILACIÓN OFICIAL (MODO RECOMENDADO)
+
+--Entramos en el directorio "esp32t" de los sources y hacemos:
+<RUTA_DONDE_HEMOS_INSTALADO_GOWIN_EDA>/gw_sh build.tcl
+
+	COMPILACIÓN USANDO EL IDE GRÁFICO
+
 --Entramos en Gowin_Vx.xx/IDE/bin y ejecutamos "wine gw_ide".
+
+--Vamos a Project → Configuration → Place & Route → Dual-Purpose Pin
+  y allí nos aseguramos de tener marcadas estas opciones:
+  Use SSPI as regular IO
+  Use MSPI as regular IO
+  Use I2C as regular IO
+  Use CPU as regular IO
 
 --Abrimos el fichero "evt1_x2.gprj", le damos al icono de las dos flechas verdes que parecen el símbolo de reciclaje,
   y en unos 5min debería estar.
+
+	FLASHEO DEL CORE COMPILADO
+
 
 --Para flashear el core resultante, encendemos la consola, entramos en el directorio "chromatic_fpga/esp32t/impl/pnr/" y flasheamos así:
 openFPGALoader --write-flash --cable gwu2x --reset evt1_x2.fs
