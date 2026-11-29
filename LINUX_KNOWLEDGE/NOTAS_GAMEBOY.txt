@@ -20,12 +20,16 @@ COMPILAR EL CORE DE GAMEBOY DE LA CHROMATIC
   ...Pero ya tienes una en el correo que vale durante un año, luego hay que solicitar otra.
   Es un fichero .lic, tenlo a mano.
 
+
 	COMPILACIÓN USANDO LA CONSOLA DE COMANDOS Y EL SCRIPT DE COMPILACIÓN OFICIAL (MODO RECOMENDADO)
+
 
 --Entramos en el directorio "esp32t" de los sources y hacemos:
 <RUTA_DONDE_HEMOS_INSTALADO_GOWIN_EDA>/gw_sh build.tcl
 
+
 	COMPILACIÓN USANDO EL IDE GRÁFICO
+
 
 --Entramos en Gowin_Vx.xx/IDE/bin y ejecutamos "wine gw_ide".
 
@@ -38,6 +42,7 @@ COMPILAR EL CORE DE GAMEBOY DE LA CHROMATIC
 
 --Abrimos el fichero "evt1_x2.gprj", le damos al icono de las dos flechas verdes que parecen el símbolo de reciclaje,
   y en unos 5min debería estar.
+
 
 	FLASHEO DEL CORE COMPILADO
 
