@@ -521,10 +521,7 @@ https://download.file-hunter.com/Games/MSX1/ROM/
 --Entramos en ROM/extensions/ y descomprimimos un fichero que tenemos que descomprimir con: gunzip mfrsd.gz
 
 --Retocamos nuestra máquina favorita, el Panasonic A1WSX.
-Para ello, editamos Computer/Panasonic/Panasonic_FS-A1WSX.xml, y cambiamos la línea:
-<device mask="0xFC" port="0xFC" size="65536">MEM_MAPPER</device>
-por:
-<device mask="0xFC" port="0xFC" size="524288">MEM_MAPPER</device>
+Para ello, editamos Computer/Panasonic/Panasonic_FS-A1WSX.xml, y cambiamos las dos ocurrencias de "65536" por "524288".
 Y si queremos una CPU más rápida, ponemos <cpu_frequency> a la velocidad que queramos.
 
 --Nos vamos a MSX_MiSTer/tools/CreateMSXpack y ejecutamos:
