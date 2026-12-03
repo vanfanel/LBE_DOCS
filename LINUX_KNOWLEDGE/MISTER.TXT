@@ -504,10 +504,7 @@ Tienes TODO el software de MSXen: https://download.file-hunter.com/
 PARA CREAR LAS MÁQUINAS MSX:
 
 --Clonamos el repo del core:
-git clone --depth 1 -b MSX https://github.com/MiSTer-devel/MSX1_MiSTer.git
-
---Nos vamos a la rama MSX:
-git checkout MSX
+git clone --depth 1 https://github.com/MiSTer-devel/MSX_MiSTer.git
 
 --Entramos en "tools/CreateMSXpack" 
 
@@ -516,14 +513,23 @@ https://download.file-hunter.com/System%20ROMs/
 (El archivo que se llama "Full Set System ROMs for OpenMSX")
 ...Y metemos su contenido tal cual (es decir, lo directorios "extensions", "machines", "misc"...)
 en el directorio ROM de "tools/CreateMSXpack".
-Descargamos también el archivo "Konami's Game Master - Konami (1985) [Japanese version] [RC-735] [GoodMSX] [1271].zip "
+Descargamos también el archivo "Konami's Game Master 2 - Konami (1987) [RC-755] [1278].zip"
 de:
 https://download.file-hunter.com/Games/MSX1/ROM/
 ..Y tras descomprimirlo, lo copiamos como: ROM/extensions/gm2.rom
-Entramos en ROM/extensions/ y descomprimimos un fichero que tenemos que descomprimir con: gunzip mfrsd.gz
 
---Nos traemos el createMSXpacy.py de los sources del core a donde tengamos el directorio ROMS, y lo ejecutamos con:
-python3 createMSXpack.py
+--Entramos en ROM/extensions/ y descomprimimos un fichero que tenemos que descomprimir con: gunzip mfrsd.gz
+
+--Retocamos nuestra máquina favorita, el Panasonic A1WSX.
+Para ello, editamos Computer/Panasonic/Panasonic_FS-A1WSX.xml, y cambiamos la línea:
+<device mask="0xFC" port="0xFC" size="65536">MEM_MAPPER</device>
+por:
+<device mask="0xFC" port="0xFC" size="524288">MEM_MAPPER</device>
+Y si queremos una CPU más rápida, ponemos <cpu_frequency> a la velocidad que queramos.
+
+--Nos vamos a MSX_MiSTer/tools/CreateMSXpack y ejecutamos:
+python3 createComp.py
+python3 createDev.py
 ...y no nos debería decir que falte nada.
 
 --Copiamos el directorio MSX con todo lo que tiene dentro a la SD de la MiSTer. Lo metemos en /media/fat/games/MSX
@@ -534,7 +540,7 @@ o "Sony HB-F1XD" (MSX2) y para MSX2 PAL uso Philips VG 2835.
 Y en "Load FW PACK" cargamos el .MSX del pack de firmware que queramos (tenemos dos: CART_FW_EN y CART_FW_JP).
 Ahí es donde va el firmware del FM PACK y todo eso.
 ----SLOT-1 ponemos el juego (el mapper se detecta desde la base de datos que se baja de 
-https://github.com/MiSTer-devel/MSX1_MiSTer/raw/refs/heads/MSX/tools/CreateCRC/vampier.db
+https://github.com/MiSTer-devel/MSX_MiSTer/raw/refs/heads/main/tools/CreateCRC/vampier.db
 y se carga con "LOAD DB MAPPERS")
 ----LOT-2 ponemos la extensión si queremos alguna (FM-PAC, SCC, etc).
 ----Si queremos arrancar desde floppy en el Panasonic FS-A1WSX, tenemos que poner "Firmware Switch" en "OFF"
@@ -1389,7 +1395,7 @@ https://github.com/MiSTer-devel/Distribution_MiSTer#list-of-tags-that-you-may-us
 COMO LO VENIMOS HACIENDO AHORA MISMO:
 
 [mister]
-filter = !cheats !acornatom !acornelectron !adam !adventurevision !alicemc10 !altair8800 !amstrad-pcw !apogee !apple-i !apple-iii !apple-lisa !aquarius !arduboy !atari2600 !atari5200 !atari7800 !atarilynx !ay-3-8500 !basicmasterl3 !bbcmicro !bk0011m !c16 !channelf !arcadia !archie !astrocade !bbcbridgecompanion !c16 !c128 !casio_pv-1000 !casio_pv-2000 !chess !chip8 !coco2 !coco3 !coleco !colecoadam !colecovision !creativision !edsac !eg2000 !enterprise !epochgalaxyii !flappybird !fm-7 !galaksija !gamate !gameandwatch !gamecom !gamegear2p !gameking !gamenwatch !gnw !gameoflife !handheld2p !homelab !intellivision !interact !iq151 !jr100 !jupiter !laser !laser310 !loopy !lynx48 !maclc !maciicx !maciici !megacd !megaduck !msx1 !multicomp !myvision !n64 !next !next-color !neon !ngpc !odyssey2 !ondra_spo186 !orao !oric !other-cores !pasopia7 !pc6001 !pcjr !pcxt-ega !pdp1 !pet2001 !pmd85 !pocketchallengev2 !pocketstation !pokemonmini !ql !rx78 !s32x !samcoupe !scv !sc3000 !segacd !sgb !sgi-indy !sharpmz !sharpmz2500 !slugcross !sonysmc777 !sordm5 !specialist !studioii !sun-2 !sun-3 !SunSparcStation20_55mhz !SunSparcStation20_60mhz !superacan !supervision !supervision8000 !super_vision_8000 !svi328 !tandy1000 !tatungeinstein !ti994a !tk2000 !tomyscramble !tomytutor !trs-80 !tsconf !uk101 !uknc !vc4000 !vector-06c !vg5000 !vectrex !vic20 !videobrain !vt52 !wonderswan !wonderswancolor !zx48 !zx81 !zxnext
+filter = !cheats !acornatom !acornelectron !adam !adventurevision !alicemc10 !altair8800 !amstrad-pcw !apogee !apple-i !apple-iii !apple-lisa !aquarius !arduboy !atari2600 !atari5200 !atari7800 !atarilynx !ay-3-8500 !basicmasterl3 !bbcmicro !bk0011m !c16 !channelf !arcadia !archie !astrocade !bbcbridgecompanion !c16 !c128 !casio_pv-1000 !casio_pv-2000 !chess !chip8 !coco2 !coco3 !coleco !colecoadam !colecovision !creativision !edsac !eg2000 !enterprise !epochgalaxyii !flappybird !fm-7 !galaksija !gamate !gameandwatch !gamecom !gamegear2p !gameking !gamenwatch !gnw !gameoflife !handheld2p !homelab !intellivision !interact !iq151 !jr100 !jupiter !laser !laser310 !laser500 !loopy !lynx48 !maclc !maciicx !maciici !megacd !megaduck !msx1 !multicomp !myvision !n64 !next !next-color !neon !ngpc !odyssey2 !ondra_spo186 !orao !oric !other-cores !pasopia7 !pc6001 !pcjr !pcxt-ega !pdp1 !pet2001 !pmd85 !pocketchallengev2 !pocketstation !pokemonmini !ql !rx78 !s32x !samcoupe !scv !sc3000 !segacd !sgb !sgi-indy !sharpmz !sharpmz2500 !slugcross !sonysmc777 !sordm5 !specialist !studioii !sun-2 !sun-3 !SunSparcStation20_55mhz !SunSparcStation20_60mhz !superacan !supervision !supervision8000 !super_vision_8000 !svi328 !tandy1000 !tatungeinstein !ti994a !tk2000 !tomyscramble !tomytutor !trs-80 !tsconf !uk101 !uknc !vc4000 !vector-06c !vg5000 !vectrex !vic20 !videobrain !vt52 !wonderswan !wonderswancolor !zx48 !zx81 !zxnext
 
 Y para que no nos instale el core de NeoGeo Pocket, añadimos en "[jtcores]" el filtro "!console":
 
