@@ -520,16 +520,31 @@ https://download.file-hunter.com/Games/MSX1/ROM/
 
 --Entramos en ROM/extensions/ y descomprimimos un fichero que tenemos que descomprimir con: gunzip mfrsd.gz
 
+--Nos vamos a MSX_MiSTer/tools/CreateMSXpack
+
 --Retocamos nuestra máquina favorita, el Panasonic A1WSX.
 Para ello, editamos Computer/Panasonic/Panasonic_FS-A1WSX.xml, y cambiamos las dos ocurrencias de "65536" por "524288".
 Y si queremos una CPU más rápida, ponemos <cpu_frequency> a la velocidad que queramos.
 
---Nos vamos a MSX_MiSTer/tools/CreateMSXpack y ejecutamos:
+--Parcheamos una ROM de nuestra máquina , el Panasonic A1WSX, para que las teclas de mi teclado americado
+  estén en su sitio:
+  
+printf '%s' ')!@#$%^&*(' | dd of=ROM/machines/panasonic/fs-a1wsx_basic-bios2p.rom bs=1 seek=$((0x0DC9)) conv=notrunc status=none
+
+printf '%b' '\x2d\x3d\x5c\x5b\x5d\x3b\x27\x60\x2c\x2e\x2f\xff' | dd of=ROM/machines/panasonic/fs-a1wsx_basic-bios2p.rom bs=1 seek=$((0x0DE3)) conv=notrunc status=none
+
+printf '%b' '\x5f\x2b\x7c\x7b\x7d\x3a\x22\x7e\x3c\x3e\x3f\xff' | dd of=ROM/machines/panasonic/fs-a1wsx_basic-bios2p.rom bs=1 seek=$((0x0DEF)) conv=notrunc status=none
+
+--Actualizamos el SHA1 de la ROM que hemos parcheado en el XML del Panasonic_FS-A1WSX:
+sed -i 's/f4433752d3bf876bfefb363c749d4d2e08a218b6/00d78822da93af0988fadbd4a944165af4796617/g' Computer/Panasonic/Panasonic_FS-A1WSX.xml
+
+--Creamos las máquinas y los cartuchos de extensión:
 python3 createComp.py
 python3 createDev.py
-...y no nos debería decir que falte nada.
+...Nos creará como 218 máquinas, algunas con ROMs raras no se crean, da igual.
 
---Copiamos el directorio MSX con todo lo que tiene dentro a la SD de la MiSTer. Lo metemos en /media/fat/games/MSX
+--Copiamos el directorio MSX con todo lo que tiene dentro a la SD de la MiSTer.
+  Lo metemos en /media/fat/games/MSX, de manera que quedará en /media/fat/games/MSX/MSX. 
 
 --En el core, en "Load ROM PACK" cargamos el .MSX del modelo que queramos.
 Suelo usar los modelos "Panasonic FS-A1WSX" (MSX2+ y con floppy y FM incluidos sin tener que meterlos en slots)
