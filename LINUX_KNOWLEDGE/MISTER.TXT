@@ -522,16 +522,8 @@ https://download.file-hunter.com/Games/MSX1/ROM/
 
 --Nos vamos a MSX_MiSTer/tools/CreateMSXpack
 
---Retocamos nuestra máquina favorita, el Panasonic A1WSX.
+--Retocamos nuestra máquina favorita para meterle más RAM, el Panasonic A1WSX.
 Para ello, editamos Computer/Panasonic/Panasonic_FS-A1WSX.xml, y cambiamos las dos ocurrencias de "65536" por "524288".
-También copiamos la máquina a una configuración superturbo que nos hacemos para poner la CPU a 10MHz:
-cp Computer/Panasonic/Panasonic_FS-A1WSX.xml Computer/Panasonic/Panasonic_FS-A1WSX_SUPERTURBO.xml
-Y editamos esa configuración superturbo:
-vim Computer/Panasonic/Panasonic_FS-A1WSX_SUPERTURBO.xml
-Y cambiamos:
-<cpu_frequency>0</cpu_frequency>
-por:
-<cpu_frequency>2</cpu_frequency>
 (NOTA: Es posible, con la configuración normal, poner la CPU en un TURBO a 5MHz desde BASIC con: OUT 64,8:OUT 65,1)
 
 --Parcheamos una ROM de nuestra máquina , el Panasonic A1WSX, para que las teclas de mi teclado americado
