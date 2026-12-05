@@ -1393,6 +1393,13 @@ Si activas la opción "" en update_all, te instalará tanto los core singleRAM c
 Lo mejor es sobreescribir los cores singleRAM con las versiones doubleRAM, que están disponibles en:
 https://github.com/TheJesusFish/Dual-Ram-Console-Cores/tree/main/_Console%20(Dual%20SDRAM)
 
+*********CORE DRAGON'S LAIR ARCADE*******************************************************
+
+--Para la versión Dragon's Lair Enhanced, nos bajamos este ZIP:
+https://www.dragons-lair-project.com/tech/roms/DLE_11_L.zip
+Y lo guardamos como /media/fat/games/mame/dle11.zip
+Y ya podemos lanzar el DLE que está en los "Alternatives" de los cores arcade.
+
 *********HACER QUE EL UPDATE_ALL NO ACTUALIZE LOS CHEATS*********************************
 
 Editamos /media/fat/downloader.ini y añadimos:
