@@ -590,14 +590,22 @@ printf 'label: dos\nunit: sectors\n\n128,524160,6\n' | sudo sfdisk --force msx.v
 --Formatear FAT16 con mtools
 mformat -i msx.vhd@@65536 -T 524160 -h 16 -s 32 -H 128 -c 8 -m 248 -v MSX ::
 
---SI ES PARA 1CHIPMSX: copiar la BIOS como primer archivo
-mcopy -i msx.vhd@@65536 OCM-BIOS.DAT ::
-
 --SI ES PARA UN MSX NORMAL (no 1ChipMSX) CON MegaFlashROM:
 mcopy -i msx.vhd@@65536 NEXTOR.SYS ::
 Configurado con:
 FW PACK: CART_FW_EN
 SLOT 1: MegaFlashROM SCC+ SD
+
+--SI ES PARA 1CHIPMSX: copiar la BIOS como primer archivo
+mcopy -i msx.vhd@@65536 OCM-BIOS.DAT ::
+
+--PARA QUE EL MEGAFLASHROM NO ARRANQUE AL MULTIMENTE SINO AL SISTEMA DEL VHD,
+  TENEMOS QUE CREAR UN ARCHIVO "NEXTOR.DAT" VACÍO EN LA RAÍZ DE LA PARTICIÓN DEL VHD.
+  Se puede hacer con "touch" simplemene, así:
+
+mount -t vfat -o loop,offset=65536 msx_nextor.vhd mnt
+touch mnt/NEXTOR.DAT
+umount mnt
 
 --MONTAR EL DISCO PARA METERLE COSAS:
 mount -t vfat -o loop,offset=65536 boot.vhd mnt
