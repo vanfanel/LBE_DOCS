@@ -590,6 +590,9 @@ printf 'label: dos\nunit: sectors\n\n128,524160,6\n' | sudo sfdisk --force msx.v
 --Formatear FAT16 con mtools
 mformat -i msx.vhd@@65536 -T 524160 -h 16 -s 32 -H 128 -c 8 -m 248 -v MSX ::
 
+--SÓLO SI ES PARA 1CHIPMSX: copiar la BIOS como primer archivo
+mcopy -i msx.vhd@@65536 OCM-BIOS.DAT ::
+
 --SI ES PARA UN MSX NORMAL con "MegaFlashROM SCC+ SD" en el SLOT-1:
 Cargamos FW PACK: CART_FW_EN
 Arrancamos desde el "MegaFlashROM SCC+ SD", que nos arrancará a MultiMente, salimos con "q",
@@ -606,8 +609,9 @@ b:
 copy con NEXTOR.DAT
 Y a continuación pulsamos CTRL+Z y luego ENTER para guardarlo.
 
---SÓLO SI ES PARA 1CHIPMSX: copiar la BIOS como primer archivo
-mcopy -i msx.vhd@@65536 OCM-BIOS.DAT ::
+--PARA QUE NOS SALGA LA BARRA "\" EN VEZ DEL YEN, NOS BAJAMOS "YENSLASH.COM" DE:
+https://msxhub.com/api/MSXINET/1.0-1/get/MSXINET/YENSLASH.COM
+LO PONEMOS EN EL DIRECTORIO RAIZ Y LO AÑADIMOS AL AUTOEXEC.BAT SIEMPRE DESPUÉS DEL "MODE 80".
 
 --MONTAR EL DISCO PARA METERLE COSAS:
 mount -t vfat -o loop,offset=65536 boot.vhd mnt
