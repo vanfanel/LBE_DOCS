@@ -590,22 +590,24 @@ printf 'label: dos\nunit: sectors\n\n128,524160,6\n' | sudo sfdisk --force msx.v
 --Formatear FAT16 con mtools
 mformat -i msx.vhd@@65536 -T 524160 -h 16 -s 32 -H 128 -c 8 -m 248 -v MSX ::
 
---SI ES PARA UN MSX NORMAL (no 1ChipMSX) CON MegaFlashROM:
-mcopy -i msx.vhd@@65536 NEXTOR.SYS ::
-Configurado con:
-FW PACK: CART_FW_EN
-SLOT 1: MegaFlashROM SCC+ SD
+--SI ES PARA UN MSX NORMAL con "MegaFlashROM SCC+ SD" en el SLOT-1:
+Cargamos FW PACK: CART_FW_EN
+Arrancamos desde el "MegaFlashROM SCC+ SD", que nos arrancará a MultiMente, salimos con "q",
+y copiamos estos archivos a b: que es el disco que hemos cargado como VHD:
+copy COMMAND2.COM COMMAND.COM NEXTOR.DAT NEXTOR.SYS b:
+MUY IMPORTANTE: PARA QUE EL "MegaFlashROM SCC+ SD" NO ARRANQUE AL MULTIMENTE SINO AL SISTEMA DEL VHD,
+tenemos que marcar el disco para que el "MegaFlashROM SCC+ SD" arranque desde él y no desde su disco interno
+que es el que arranca siempre a MultiMente.
+Para ello:
+Nos vamos al raíz de b: y creamos el NEXTOR.DAT vacío.
+Para ello, podemos montar el disco desde Linux y hacer "touch NEXTOR.DAT", o bien si lo queremos
+hacer desde el propio sistema:
+b:
+copy con NEXTOR.DAT
+Y a continuación pulsamos CTRL+Z y luego ENTER para guardarlo.
 
---SI ES PARA 1CHIPMSX: copiar la BIOS como primer archivo
+--SÓLO SI ES PARA 1CHIPMSX: copiar la BIOS como primer archivo
 mcopy -i msx.vhd@@65536 OCM-BIOS.DAT ::
-
---PARA QUE EL MEGAFLASHROM NO ARRANQUE AL MULTIMENTE SINO AL SISTEMA DEL VHD,
-  TENEMOS QUE CREAR UN ARCHIVO "NEXTOR.DAT" VACÍO EN LA RAÍZ DE LA PARTICIÓN DEL VHD.
-  Se puede hacer con "touch" simplemene, así:
-
-mount -t vfat -o loop,offset=65536 msx_nextor.vhd mnt
-touch mnt/NEXTOR.DAT
-umount mnt
 
 --MONTAR EL DISCO PARA METERLE COSAS:
 mount -t vfat -o loop,offset=65536 boot.vhd mnt
