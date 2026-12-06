@@ -522,10 +522,6 @@ https://download.file-hunter.com/Games/MSX1/ROM/
 
 --Nos vamos a MSX_MiSTer/tools/CreateMSXpack
 
---Retocamos nuestra máquina favorita para meterle más RAM, el Panasonic A1WSX.
-Para ello, editamos Computer/Panasonic/Panasonic_FS-A1WSX.xml, y cambiamos las dos ocurrencias de "65536" por "524288".
-(NOTA: Es posible, con la configuración normal, poner la CPU en un TURBO a 5MHz desde BASIC con: OUT 64,8:OUT 65,1)
-
 --Parcheamos una ROM de nuestra máquina , el Panasonic A1WSX, para que las teclas de mi teclado americado
   estén en su sitio:
   
@@ -543,13 +539,14 @@ python3 createComp.py
 python3 createDev.py
 ...Nos creará como 218 máquinas, algunas con ROMs raras no se crean, da igual.
 
---Copiamos el directorio MSX con todo lo que tiene dentro a la SD de la MiSTer.
-  Lo metemos en /media/fat/games/MSX, de manera que quedará en /media/fat/games/MSX/MSX. 
+--Copiamos el directorio MSX con todo lo que tiene dentro a la SD de la MiSTer:
+scp -r MSX root@192.168.137.251:/media/fat/games/MSX/
+(Es decir, lo metemos en /media/fat/games/MSX, de manera que quedará en /media/fat/games/MSX/MSX). 
 
---En el core, en "Load ROM PACK" cargamos el .MSX del modelo que queramos.
-Suelo usar los modelos "Panasonic FS-A1WSX" (MSX2+ y con floppy y FM incluidos sin tener que meterlos en slots)
-o "Sony HB-F1XD" (MSX2) y para MSX2 PAL uso Philips VG 2835.
-Y en "Load FW PACK" cargamos el .MSX del pack de firmware que queramos (tenemos dos: CART_FW_EN y CART_FW_JP).
+--En el core, en "Load ROM PACK" cargamos el .MSX del modelo que queramos
+Nornmalmente elegiremos el "Panasonic FS-A1WSX" que es un MSX2+ con floppy y FM incluidos sin tener que meterlos en slots,
+o si no un "Sony HB-F1XD" (MSX2), y para MSX2 PAL un Philips VG 2835.
+--En el core, en "Load FW PACK" cargamos el .MSX del pack de firmware que queramos (tenemos dos: CART_FW_EN y CART_FW_JP).
 Ahí es donde va el firmware del FM PACK y todo eso.
 ----SLOT-1 ponemos el juego (el mapper se detecta desde la base de datos que se baja de 
 https://github.com/MiSTer-devel/MSX_MiSTer/raw/refs/heads/main/tools/CreateCRC/vampier.db
@@ -557,6 +554,10 @@ y se carga con "LOAD DB MAPPERS")
 ----LOT-2 ponemos la extensión si queremos alguna (FM-PAC, SCC, etc).
 ----Si queremos arrancar desde floppy en el Panasonic FS-A1WSX, tenemos que poner "Firmware Switch" en "OFF"
     para que no se vaya al menú propio de Panasonic.
+
+		--MODO TURBO--
+		
+En algunos modelos cd MSX2 como el Panasonic FS-A1WSX es posible poner la CPU en un TURBO a 5MHz desde BASIC con: OUT 64,8:OUT 65,1)
 
 		--MODO 80 COLUMNAS CON LETRA VERDE SOBRE FONDO NEGRO--
 
@@ -603,13 +604,16 @@ mount -t vfat -o loop,offset=65536 boot.vhd mnt
 
 		--NOTAS SOBRE JUEGOS CONCRETOS--
 
---PARA SNATCHER EN INGLÉS DESDE VHD, NECESITAMOS ARRANCAR CON EL "MegaFlashROM SCC+ SD" EN EL "SLOT A",
-Y MIENTRAS ARRANCA, PRESIONAMOS "S" PARA ACTIVAR EL MODO DE COMPATIBILIDAD CON EL SCC ESPECIAL "SCC-I" QUE USA EL SNATCHER Y SD-SNATCHER.
+--PARA SNATCHER EN INGLÉS DESDE FLOPPY, NECESITAMOS TENER UN MSX CON 256KB de RAM.
+Para ello, ponemos el "MegaFlashROM SCC+ SD" EN EL "SLOT-1" (NO HAY otra ampliación que puedas poner en un SLOT y te amplíe la RAM).
+Cuando arranque el MM residente de la "MegaFlashROM SCC+ SD", le damos al 3, y ejecutamos el SNATCHER.COM.
+(La otra opción, más artificial, sería editar el XML de la máquina que queramos, ampliarle la RAM
+ y volver a crear las máquinas).
 Más trucos para juegos desde disco duro:
 https://www.msx.org/wiki/MegaFlashROM_SCC%2B_SD_compatibility_settings 
 
---PARA SNATCHER EN INGLÉS DESDE FLOPPY, NECESITAMOS TENER 256 KB de RAM, así que editamos el XML de la máquina que queramos, buscamos "RAM MAPPER"
-y cambiamos el "block_count" de 4 a 16, y volvemos a ejecutar el python3 createMSXpack.py
+--PARA SNATCHER EN INGLÉS DESDE VHD, NECESITAMOS ARRANCAR CON EL "MegaFlashROM SCC+ SD" EN EL "SLOT-1",
+Y MIENTRAS ARRANCA, PRESIONAMOS "S" PARA ACTIVAR EL MODO DE COMPATIBILIDAD CON EL SCC ESPECIAL "SCC-I" QUE USA EL SNATCHER Y SD-SNATCHER.
 
 --PARA AVENTURAS DE TEXTO EN FORMATO Z-MACHINE, COMO ADVENT.Z3 O ZORK3 A 80 COLUMNAS, DEBES USAR "VEZZA":
   https://gitlab.com/sijnstra1/vezza
@@ -622,16 +626,16 @@ y cambiamos el "block_count" de 4 a 16, y volvemos a ejecutar el python3 createM
   Para ello tenemos que tener ZORK1.COM y el ZORK3.DAT renombrado a ZORK1.DAT
   (Tienen que llamarse ambos así, ZORK1.COM y ZORK1.DAT, no pruebes más nombres porque no funciona).
 
---PARCHES PARA YS1 (PARA APLICAR SOBRE LA TRADUCCIÓN DE GHALEONX QUE ES LA BUENA, ES DE 2026)
+	PARCHES PARA YS1 (PARA APLICAR SOBRE LA TRADUCCIÓN DE GHALEONX QUE ES LA BUENA, ES DE 2026)
 
-Comprobamos que es la imágen correcta con:
+--Comprobamos que es la imágen correcta con:
 sha256sum "YSI - Ancient Ys Vanished - Omen (1987)(Falcom)(en)[Tr by GhaleonX].dsk"
 Nos tiene que dar:
 8867816394d4dee2bcb12fdfd13c1e9ef488118c45923d88e3c0c39542be99f7
 Y tras parchear:
 047794ba4be7ef90fa01607d0bdaa8e3edef8d779ef4f0a9dc697058ba2bceef
 
-Para que podamos salvar en el propio disco de juego sin joderlo
+--Para que podamos salvar en el propio disco de juego sin joderlo
 (Redirige todas las operaciones de guardado y carga de los sectores 10 y 11 a los sectores libres 1280 y 1281):
 
 printf '\x00\x05' | dd of="YSI - Ancient Ys Vanished - Omen (1987)(Falcom)(en)[Tr by GhaleonX].dsk" bs=1 seek=6453 conv=notrunc
@@ -649,6 +653,23 @@ Para que active el TURBO en los MSX2 que tengan TURBO:
 printf '\xa3\xc0' | dd of=Ys1.dsk bs=1 seek=118 conv=notrunc
 
 printf '\xf5\xdb\x40\x2f\xf5\x3e\x08\xd3\x40\xdb\x40\xfe\xf7\x20\x0a\xdb\x41\xcb\x57\x20\x04\xcb\x87\xd3\x41\xf1\xd3\x40\xf1\xc3\x00\xd2' | dd of=Ys1.dsk bs=1 seek=163 conv=notrunc
+
+	PARCHE MODO TURBO PARA SNATCHER VERSIÓN FLOPPY EN INGLÉS
+
+--Comprobamos que es la imágen correcta con:
+sha256sum "Snatcher (1988)(Konami)(en)(Data Disk).dsk"
+Nos tiene que dar:
+2d328aad6dd566ed2d97519d5d354478e8c70d05c5e921cbec5e9c8be94bdf88
+Y tras parchearla:
+6e0df131e2e9bff6ba835dddce9218392686d9e76e7fe7ad2e1aa2d76ed67429
+
+--Para que active el TURBO en los MSX2 que tengan TURBO:
+
+printf '\x23\x0e\x00\x00' | dd of='Snatcher (1988)(Konami)(en)(Data Disk).dsk' bs=1 seek=3932 conv=notrunc
+
+printf '\xc3\x00\x0f' | dd of='Snatcher (1988)(Konami)(en)(Data Disk).dsk' bs=1 seek=48128 conv=notrunc
+
+printf '\xf5\xdb\x40\x2f\xf5\x3e\x08\xd3\x40\xdb\x40\xfe\xf7\x20\x0a\xdb\x41\xcb\x57\x20\x04\xcb\x87\xd3\x41\xf1\xd3\x40\xf1\x11\xbb\x05\xc3\x03\x01' | dd of='Snatcher (1988)(Konami)(en)(Data Disk).dsk' bs=1 seek=51712 conv=notrunc
 
 ***********Montar un VHD de MSX para la MiSTer******************************************************************************************
 
