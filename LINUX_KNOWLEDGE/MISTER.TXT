@@ -619,6 +619,10 @@ printf '\x3e\x9a\x32\xff\xff\x00\x00\xf6\x00\xf1\x12\xf5\x3e\xaa\x32\xff\xff\x00
 Más trucos para juegos desde disco duro:
 https://www.msx.org/wiki/MegaFlashROM_SCC%2B_SD_compatibility_settings
 
+--PARA QUE EL SNATCHER ACTIVE EL TURBO, parcheamos SNATCHER.COM así:
+printf '\xc3\x00\x0f' | dd of=SNATCHER.COM bs=1 seek=0 conv=notrunc
+printf '\xf5\xdb\x40\x2f\xf5\x3e\x08\xd3\x40\xdb\x40\xfe\xf7\x20\x0a\xdb\x41\xcb\x57\x20\x04\xcb\x87\xd3\x41\xf1\xd3\x40\xf1\x11\xbb\x05\xc3\x03\x01' | dd of=SNATCHER.COM bs=1 seek=3584 conv=notrunc
+
 --PARA AVENTURAS DE TEXTO EN FORMATO Z-MACHINE, COMO ADVENT.Z3 O ZORK3 A 80 COLUMNAS, DEBES USAR "VEZZA":
   https://gitlab.com/sijnstra1/vezza
   La versión de MSX y MSX2 se llama "vezza-MX.com"
