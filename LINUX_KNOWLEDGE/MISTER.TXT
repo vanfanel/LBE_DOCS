@@ -616,6 +616,9 @@ LO PONEMOS EN EL DIRECTORIO RAIZ Y LO AÑADIMOS AL AUTOEXEC.BAT SIEMPRE DESPUÉS
 --MONTAR EL DISCO PARA METERLE COSAS:
 mount -t vfat -o loop,offset=65536 boot.vhd mnt
 
+--PARA ARRANCAR DESDE DISKETTE SIN SACAR EL "MegaFlashROM SCC+ SD" DEL "SLOT-1"
+  mantenemos pulsada la tecla "r" en el arranque.
+
 		--NOTAS SOBRE JUEGOS CONCRETOS--
 
 --PARA SNATCHER EN INGLÉS DESDE FLOPPY, NECESITAMOS TENER UN MSX CON 256KB de RAM.
@@ -675,15 +678,6 @@ Para que active el TURBO en los MSX2 que tengan TURBO:
 printf '\xa3\xc0' | dd of=Ys1.dsk bs=1 seek=118 conv=notrunc
 
 printf '\xf5\xdb\x40\x2f\xf5\x3e\x08\xd3\x40\xdb\x40\xfe\xf7\x20\x0a\xdb\x41\xcb\x57\x20\x04\xcb\x87\xd3\x41\xf1\xd3\x40\xf1\xc3\x00\xd2' | dd of=Ys1.dsk bs=1 seek=163 conv=notrunc
-
-	PARCHE MODO TURBO PARA SNATCHER VERSIÓN FLOPPY EN INGLÉS
-
---Comprobamos que es la imágen correcta con:
-sha256sum "Snatcher (1988)(Konami)(en)(Data Disk).dsk"
-Nos tiene que dar:
-2d328aad6dd566ed2d97519d5d354478e8c70d05c5e921cbec5e9c8be94bdf88
-Y tras parchearla:
-6e0df131e2e9bff6ba835dddce9218392686d9e76e7fe7ad2e1aa2d76ed67429
 
 --Para que active el TURBO en los MSX2 que tengan TURBO:
 
