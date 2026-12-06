@@ -610,9 +610,12 @@ Cuando arranque el MM residente de la "MegaFlashROM SCC+ SD", le damos al 3 para
 (La otra opción, más artificial, sería editar el XML de la máquina que queramos, ampliarle la RAM
  y volver a crear las máquinas).
 
---PARA SNATCHER EN INGLÉS DESDE VHD, NECESITAMOS ARRANCAR CON EL "MegaFlashROM SCC+ SD" EN EL "SLOT-1",
-Y MIENTRAS ARRANCA, PRESIONAMOS "S" PARA ACTIVAR EL MODO DE COMPATIBILIDAD CON EL SCC ESPECIAL "SCC-I" QUE USA EL SNATCHER Y SD-SNATCHER.
+--PARA SNATCHER EN INGLÉS DESDE VHD, NECESITAMOS ARRANCAR CON EL "MegaFlashROM SCC+ SD" EN EL "SLOT-1".
 Cuando arranque el MM residente de la "MegaFlashROM SCC+ SD", le damos al 2 para ir al VHD, y ejecutamos el SNATCHER.COM.
+Si queremos que funcione el sonido SCC, tenemos que parchear un fichero del juego:
+printf '\x3e\x9a\x32\xff\xff\x00\x00\xf6\x00\xf1\x12\xf5\x3e\xaa\x32\xff\xff\x00' | dd of=SNATCHER.001 bs=1 seek=1240 conv=notrunc
+(OJO: El truco de que, mientras arranca el "MegaFlashROM SCC+ SD", mantenemos pulsada la tecla "s", NO funciona
+ y lo sabe el creador del instalador en disco duro y por eso existe el parche que te acabo de dedir).
 Más trucos para juegos desde disco duro:
 https://www.msx.org/wiki/MegaFlashROM_SCC%2B_SD_compatibility_settings
 
