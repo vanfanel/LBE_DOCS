@@ -606,14 +606,15 @@ mount -t vfat -o loop,offset=65536 boot.vhd mnt
 
 --PARA SNATCHER EN INGLÉS DESDE FLOPPY, NECESITAMOS TENER UN MSX CON 256KB de RAM.
 Para ello, ponemos el "MegaFlashROM SCC+ SD" EN EL "SLOT-1" (NO HAY otra ampliación que puedas poner en un SLOT y te amplíe la RAM).
+Cuando arranque el MM residente de la "MegaFlashROM SCC+ SD", le damos al 3 para ir al floppy, y ejecutamos el SNATCHER.COM.
 (La otra opción, más artificial, sería editar el XML de la máquina que queramos, ampliarle la RAM
  y volver a crear las máquinas).
-Más trucos para juegos desde disco duro:
-https://www.msx.org/wiki/MegaFlashROM_SCC%2B_SD_compatibility_settings 
 
 --PARA SNATCHER EN INGLÉS DESDE VHD, NECESITAMOS ARRANCAR CON EL "MegaFlashROM SCC+ SD" EN EL "SLOT-1",
 Y MIENTRAS ARRANCA, PRESIONAMOS "S" PARA ACTIVAR EL MODO DE COMPATIBILIDAD CON EL SCC ESPECIAL "SCC-I" QUE USA EL SNATCHER Y SD-SNATCHER.
-Cuando arranque el MM residente de la "MegaFlashROM SCC+ SD", le damos al 3, y ejecutamos el SNATCHER.COM.
+Cuando arranque el MM residente de la "MegaFlashROM SCC+ SD", le damos al 2 para ir al VHD, y ejecutamos el SNATCHER.COM.
+Más trucos para juegos desde disco duro:
+https://www.msx.org/wiki/MegaFlashROM_SCC%2B_SD_compatibility_settings 
 
 --PARA AVENTURAS DE TEXTO EN FORMATO Z-MACHINE, COMO ADVENT.Z3 O ZORK3 A 80 COLUMNAS, DEBES USAR "VEZZA":
   https://gitlab.com/sijnstra1/vezza
