@@ -597,7 +597,7 @@ mcopy -i msx.vhd@@65536 OCM-BIOS.DAT ::
 Cargamos FW PACK: CART_FW_EN
 Arrancamos desde el "MegaFlashROM SCC+ SD", que nos arrancará a MultiMente, salimos con "q",
 y copiamos estos archivos a b: que es el disco que hemos cargado como VHD:
-copy COMMAND2.COM COMMAND.COM NEXTOR.DAT NEXTOR.SYS b:
+copy COMMAND2.COM COMMAND.COM NEXTOR.SYS b:
 MUY IMPORTANTE: PARA QUE EL "MegaFlashROM SCC+ SD" NO ARRANQUE AL MULTIMENTE SINO AL SISTEMA DEL VHD,
 tenemos que marcar el disco para que el "MegaFlashROM SCC+ SD" arranque desde él y no desde su disco interno
 que es el que arranca siempre a MultiMente.
@@ -650,6 +650,27 @@ printf '\xf5\xdb\x40\x2f\xf5\x3e\x08\xd3\x40\xdb\x40\xfe\xf7\x20\x0a\xdb\x41\xcb
   lo que hacemos es que usamos el intérprete de ZORK I con los datos de ZORK III.
   Para ello tenemos que tener ZORK1.COM y el ZORK3.DAT renombrado a ZORK1.DAT
   (Tienen que llamarse ambos así, ZORK1.COM y ZORK1.DAT, no pruebes más nombres porque no funciona).
+
+	CREAR IMÁGENES DE DISCO DURO INDIVIDUALES PARA JUEGOS DE MSX
+	
+Estas imágenes serían para que se autoarrancasen teniendo metido el "MegaFlashROM SCC+ SD" en el SLOT-1.
+Para OCM no tiene sentido: el paradigma del OCM es arrancar MSX-DOS y lanzar todo desde ahí,
+estando todo en una imágen de disco grande.
+
+--Creamos la imágen:
+truncate -s 135M DragonsLair.vhd
+
+--Formateamos la imágen:
+sudo mkfs.fat -F 16 -S 512 -s 8 DragonsLair.vhd
+
+--Montamos la imágen para meter el juego:
+sudo mount -t vfat -o loop DragonsLair.vhd /mnt
+
+--Copiamos a la imágen los ficheros NEXTOR.SYS, COMMAND.COM y COMMAND2.COM,
+  y creamos con un "touch" de Linux el NEXTOR.DAT para que el MegaFlash arranque desde ahí en vez
+  de arrancar desde su disco interno.
+
+--Creamos un AUTOEXEC.BAT que ejecute el juego, y ya.
 
 	PARCHES PARA YS1 (PARA APLICAR SOBRE LA TRADUCCIÓN DE GHALEONX QUE ES LA BUENA, ES DE 2026)
 
