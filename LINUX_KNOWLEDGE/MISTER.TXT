@@ -636,10 +636,6 @@ printf '\x3e\x9a\x32\xff\xff\x00\x00\xf6\x00\xf1\x12\xf5\x3e\xaa\x32\xff\xff\x00
 Más trucos para juegos desde disco duro:
 https://www.msx.org/wiki/MegaFlashROM_SCC%2B_SD_compatibility_settings
 
---PARA QUE EL SNATCHER ACTIVE EL TURBO, parcheamos SNATCHER.COM así:
-printf '\xc3\x00\x0f' | dd of=SNATCHER.COM bs=1 seek=0 conv=notrunc
-printf '\xf5\xdb\x40\x2f\xf5\x3e\x08\xd3\x40\xdb\x40\xfe\xf7\x20\x0a\xdb\x41\xcb\x57\x20\x04\xcb\x87\xd3\x41\xf1\xd3\x40\xf1\x11\xbb\x05\xc3\x03\x01' | dd of=SNATCHER.COM bs=1 seek=3584 conv=notrunc
-
 --PARA AVENTURAS DE TEXTO EN FORMATO Z-MACHINE, COMO ADVENT.Z3 O ZORK3 A 80 COLUMNAS, DEBES USAR "VEZZA":
   https://gitlab.com/sijnstra1/vezza
   La versión de MSX y MSX2 se llama "vezza-MX.com"
@@ -658,13 +654,15 @@ Para OCM no tiene sentido: el paradigma del OCM es arrancar MSX-DOS y lanzar tod
 estando todo en una imágen de disco grande.
 
 --Creamos la imágen:
-truncate -s 135M DragonsLair.vhd
+truncate -s 8M juego.vhd
 
 --Formateamos la imágen:
-sudo mkfs.fat -F 16 -S 512 -s 8 DragonsLair.vhd
+sudo mkfs.fat -F 16 -S 512 -s 1 juego.vhd
+(NOTA: Si fuese una imágen de 32MB usaríamos un tamaño de clúster de 1KB con "-s 2",
+ para 64MB tamaño de cúster de 2KB con "-s 4", 128MB "-s 8", 256 "-s 16", etc.)
 
 --Montamos la imágen para meter el juego:
-sudo mount -t vfat -o loop DragonsLair.vhd /mnt
+sudo mount -t vfat -o loop juego.vhd /mnt
 
 --Copiamos a la imágen los ficheros NEXTOR.SYS, COMMAND.COM y COMMAND2.COM,
   y creamos con un "touch" de Linux el NEXTOR.DAT para que el MegaFlash arranque desde ahí en vez
@@ -694,13 +692,14 @@ printf '\x00\x05' | dd of="YSI - Ancient Ys Vanished - Omen (1987)(Falcom)(en)[T
 printf '\x00\x05' | dd of="YSI - Ancient Ys Vanished - Omen (1987)(Falcom)(en)[Tr by GhaleonX].dsk" bs=1 seek=345445 conv=notrunc
 printf '\x00\x05' | dd of="YSI - Ancient Ys Vanished - Omen (1987)(Falcom)(en)[Tr by GhaleonX].dsk" bs=1 seek=345497 conv=notrunc
 
-Para que active el TURBO en los MSX2 que tengan TURBO:
+--Para que active el TURBO en los MSX2 que tengan TURBO:
 
 printf '\xa3\xc0' | dd of=Ys1.dsk bs=1 seek=118 conv=notrunc
 
 printf '\xf5\xdb\x40\x2f\xf5\x3e\x08\xd3\x40\xdb\x40\xfe\xf7\x20\x0a\xdb\x41\xcb\x57\x20\x04\xcb\x87\xd3\x41\xf1\xd3\x40\xf1\xc3\x00\xd2' | dd of=Ys1.dsk bs=1 seek=163 conv=notrunc
 
---Para que active el TURBO en los MSX2 que tengan TURBO:
+	PARCHE TURBO PARA SNATCHER DE DISKETTES
+	(NO TIENE SENTIDO PARA VERSIÓN HDD PORQUE EN ESA PODEMOS ACTIVAR Y DESACTIVAR EL TURBO A DEMANDA CON TURBO.COM)
 
 printf '\x23\x0e\x00\x00' | dd of='Snatcher (1988)(Konami)(en)(Data Disk).dsk' bs=1 seek=3932 conv=notrunc
 
