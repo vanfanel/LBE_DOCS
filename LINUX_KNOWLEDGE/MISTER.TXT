@@ -522,17 +522,21 @@ https://download.file-hunter.com/Games/MSX1/ROM/
 
 --Nos vamos a MSX_MiSTer/tools/CreateMSXpack
 
---Parcheamos una ROM de nuestra máquina , el Panasonic A1WSX, para que las teclas de mi teclado americado
-  estén en su sitio:
-  
+--Parcheamos una ROM de nuestra máquina, el Panasonic A1WSX, para que las teclas de mi teclado americado
+  estén en su sitio y para tener "backslash" en vez de "yen" (y así no tener que usar YENSLASH.COM):
+
+# Teclado US
 printf '%s' ')!@#$%^&*(' | dd of=ROM/machines/panasonic/fs-a1wsx_basic-bios2p.rom bs=1 seek=$((0x0DC9)) conv=notrunc status=none
 
 printf '%b' '\x2d\x3d\x5c\x5b\x5d\x3b\x27\x60\x2c\x2e\x2f\xff' | dd of=ROM/machines/panasonic/fs-a1wsx_basic-bios2p.rom bs=1 seek=$((0x0DE3)) conv=notrunc status=none
 
 printf '%b' '\x5f\x2b\x7c\x7b\x7d\x3a\x22\x7e\x3c\x3e\x3f\xff' | dd of=ROM/machines/panasonic/fs-a1wsx_basic-bios2p.rom bs=1 seek=$((0x0DEF)) conv=notrunc status=none
 
+# Sustituir YEN por BACKSLASH
+printf '%b' '\x00\x00\x80\x40\x20\x10\x08\x00' | dd of=ROM/machines/panasonic/fs-a1wsx_basic-bios2p.rom bs=1 seek=$((0x1E9F)) conv=notrunc status=none
+
 --Actualizamos el SHA1 de la ROM que hemos parcheado en el XML del Panasonic_FS-A1WSX:
-sed -i 's/f4433752d3bf876bfefb363c749d4d2e08a218b6/00d78822da93af0988fadbd4a944165af4796617/g' Computer/Panasonic/Panasonic_FS-A1WSX.xml
+sed -i 's/f4433752d3bf876bfefb363c749d4d2e08a218b6/21cbec8d6a9cf767b31c047943881296803cb025/g' Computer/Panasonic/Panasonic_FS-A1WSX.xml
 
 --Creamos las máquinas y los cartuchos de extensión:
 python3 createComp.py
@@ -557,7 +561,9 @@ y se carga con "LOAD DB MAPPERS")
 
 		--MODO TURBO--
 		
-En algunos modelos cd MSX2 como el Panasonic FS-A1WSX es posible poner la CPU en un TURBO a 5MHz desde BASIC con: OUT 64,8:OUT 65,1)
+En algunos modelos cd MSX2 como el Panasonic FS-A1WSX es posible poner la CPU en un TURBO a 5MHz,
+bien desde el DOS con "TURBO.COM ON Q" (la Q es para que no muestre texto por pantalla),
+o bien desde BASIC con: OUT 64,8:OUT 65,1.
 
 		--MODO 80 COLUMNAS CON LETRA VERDE SOBRE FONDO NEGRO--
 
@@ -609,7 +615,9 @@ b:
 copy con NEXTOR.DAT
 Y a continuación pulsamos CTRL+Z y luego ENTER para guardarlo.
 
---PARA QUE NOS SALGA LA BARRA "\" EN VEZ DEL YEN, NOS BAJAMOS "YENSLASH.COM" DE:
+--(OJO: ES PREFERIBLE PARCHEAR LA ROM DEL ORDENADOR, QUE TIENES MÁS ARRIBA CÓMO HACERLO,
+   PORQUE ESTO NO SIRVE PARA AKID.COM YA QUE RECURPERA EL JUEGO DE CARACTERES DE LA ROM)
+PARA QUE NOS SALGA LA BARRA "\" EN VEZ DEL YEN, NOS BAJAMOS "YENSLASH.COM" DE:
 https://msxhub.com/api/MSXINET/1.0-1/get/MSXINET/YENSLASH.COM
 LO PONEMOS EN EL DIRECTORIO RAIZ Y LO AÑADIMOS AL AUTOEXEC.BAT SIEMPRE DESPUÉS DEL "MODE 80".
 
