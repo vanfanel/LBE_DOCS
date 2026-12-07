@@ -1,0 +1,601 @@
+=================================
+= APUNTES CORE AMIGA (MINIMIG)  =
+=================================
+
+CREAR IMÁGEN CON SISTEMA DE ARCHIVOS PFS3
+=========================================
+
+-Instalamos pip3 que es el gestor de paquetes de python:
+sudo apt-get install python3-pip
+
+-Instalamos las amitools:
+sudo pip3 install amitools
+
+-Nos bajamos el filesystem PFS3 libre, llamado PFS3aio, de aquí:
+http://aminet.net/package/disk/misc/pfs3aio
+
+-Creamos la imágen del disco RBD con DD (si la creásemos con el rdbtool directamene nos haría una imágen "sparse"
+ que para el core Minimig no nos vale):
+
+dd if=/dev/zero of=wb13.hdf bs=1M count=256 status=progress
+
+-Inicializamos la imágen reservando 4 cilindros de espacio RBD para el driver de filesystem PSF3,
+e instalándole el driver de filesystem PFS3, etc:
+
+rdbtool -f -p DH wb13.hdf \
+  init rdb_cyls=4 \
+  + fsadd pfs3aio dostype=PFS3 \
+  + add size=98% name=DH0 fs=PFS3 bootable=true automount=true pri=1 \
+    max_transfer=0x0001fe00 mask=0x7ffffffe num_buffer=30
+
+-Formateamos la partición desde WB (Debe ser 2.x como mínimo, con 1.x no se puede). Lo puedes hacer desde el Minimig o desde un emulador.
+ Esto se hace normalmente usando "HdInstTools", que se baja de Aminet en LHA pero tienes una versión en ADF que te preparó la IA.
+ (ALTERNATIVA: En teoría también se puede desde el propio WB, pinchando en el icono y dándole a icon->format.
+  Al final nos saldrá una confirmación de que estamos usando PFS3AIO).
+
+NOTA ACLARATORIA:
+El core Minimig NO trae el controlador+ROM A590 que es el disco duro desde el que es capaz de arrancar un Amiga 500,
+lo que trae implementado es el controlador IDE de un A600.
+Así que para arrancar desde disco duro con una KS 1.x, tienes que usar una KS 1.x que tenga metido el scsi.device de un A600.
+Por eso, aunque un Amiga 500 REAL puede arrancar desde disco duro usando el "sidecar" A590, el core no puede normalmente,
+porque no tiene ni la controladora ni la ROM del A590.
+Pero vamos, que con la Kick13_IDE esa parcheada que tienes, se puede.
+
+NOTA: Podemos crear una imágen de disco adicional secundaria para los juegos de Laserdisc así (en esta no ponemos una partición bootable
+y tampoco necesitamos una prioridad por lo mismo, etc):
+
+rdbtool -f -p DH laserdisc.hdf create size=1200Mi + init rdb_cyls=4 + fsadd pfs3aio dostype=PFS3 + add size=98% name=DH0 fs=PFS3 automount=true Bla max_transfer=0x0001fe00 mask=0x7ffffffe num_buffer=30
+
+OJO!!! Para que el core Minimig de la MiSTer reconozca ambas imágenes a la vez, tenemos que ejecutar HDToolBox con ambas imágenes conectadas,
+y nos dirá que ha habido cambios o algo de eso: le damos a salvar cambios, y al reiniciar ya nos reconoce las dos imágenes y nos las monta normal.
+
+    ---HERRAMIENTAS ADICIONALES--
+
+PARA VER LA INFO DE LAS PARTICIONES DE LA IMÁGEN (el dostype, el maxtransfer, si es bootable o no...) LO HACEMOS ASÍ:
+rdbtool test.hdf info
+
+SI QUEREMOS MODIFICAR PARÁMETROS DE UNA PARTICIÓN YA CREADA (hacerla bootable, su dostype, su maxtransfer, etc...) LO HACEMOS ASÍ:
+rdbtool test.hdf change 0 dostype=DOS5 max_transfer=0x1fe00 bootable=true
+(En el ejemplo se modifica la partición número 0, para ver el número de las particiones usa "rdbtool test.hdf info").
+(Recuerda que KS 3.1 sólo soporta hasta DOS5 para FFS, para DOS7 ya necesitarías KS 3.1.4 en adelante. Para KS 1.3 sería DOS1 o DOS0).
+
+NOTAS PARA KS 1.3/WB 1.3
+========================
+
+Si necesitas el LHA
+-Para ROM 1.3 necesitas esta versión: http://aminet.net/package/util/arc/LhA_e138
+-Para ROMs 2.x y 3.x necesitas este: https://aminet.net/package/util/arc/lha
+
+Para hacer un archivo ejecutable hazle: protect <archivo> +e
+Y si es un script ejecutable: protect <archivo> +s
+
+Para ejecutar juegos instalados en disco en ROM 1.3, como WHDLoad no funciona porque requiere 2.x, puedes usar JST para
+cargar slaves de WHDLOAD: https://jotd.pagesperso-orange.fr/amiga.html
+
+Tienes siempre las últimas versiones de los installs ya preparados de WHDLoad en:
+http://ftp.grandis.nu/turran/FTP/Retroplay%20WHDLoad%20Packs/Commodore_Amiga_-_WHDLoad_-_Games
+Y tienes todos los juegos en ADF desprotegidos aquí (porque algunos juegos se instalan desde ADF):
+http://ftp.grandis.nu/turran/FTP/TOSEC/Games/Commodore Amiga - Games - [ADF]/
+
+Si usas WHDLoad, no te olvides de crear s:whdload.prefs con el contenido:
+PRELOAD
+SplashDelay=0
+ConfigDelay=0
+
+Para dar permisos de ejecución a un script es con: PROTECT nombre_archivo +s
+Para dar permisos de ejecución a un archivo es con: PROTECT nombre_archivo +e
+Si no puedes borrar un archivo porque está protegido: PROTECT nombre_archivo +d
+Puedes ver los permisos de los archivos con el comando LIST, y a partir de ahí las modificas como quieras.
+Por ejemplo, para que tenga permiso de lectura, escritura, ejecución y borrado sería:
+PROTECT nombre_archivo rwed
+
+Para pasar de NTSC a PAL y viceversa, puedes usar NTSC-PAL de Nico Francois, que son dos ejecutables que vienen en
+el FISH DISK 0387, que tienes aquí: http://aminet.net/package/misc/fish/fish-0387
+Recuerda que necesitas un ECS al menos para que funcione.
+JST permite también ejecutar en PAL/NTSC los juegos, con el tooltype PAL o NTSC (o sea, pasándole el parámetro PAL o NTSC a JST).
+
+¿PAL o NTSC? El sistema, arráncalo en NTSC siempre (o sea, configura el chipset como NTSC).
+Y luego, los juegos que tengan una banda gruesa abajo ponlos en NTSC y los que estando en PAL ocupen la pantalla completa,
+ejecútalos en PAL.
+
+	CONSEJOS GENERALES PARA INSTALAR JUEGOS EN DISCO DURO EVITANDO USAR INSTALACIONES WHDLOAD:
+
+-Mira en HOL (https://hol.abime.net) si el juego tiene instalador, o si hay notas sobre su instalación a mano.
+ Si tiene instalador nativo o se puede instalar a mano, mira a ver si el juego tiene versiones crackeadas
+ en http://ftp.grandis.nu/turran/FTP/TOSEC/Games/Commodore Amiga - Games - [ADF]
+ y lo debes instalar de una versión crackeada de esas.
+ (RECUERDA que puedes buscar el ejecutable del juego usando el comando FILE de GNU/Linux para ver qué archivos son ejecutables de AmigaOS).
+ PARA SABER QUÉ ETIQUETA TIENE UN DISKETTE (POR SI TIENES QUE HACER ASSIGNS) SIMPLEMENTE EJECUTA EL COMANDO "ASSIGN" SIN PARÁMETROS
+ PARA VER LOS ASSIGNS QUE HAY HECHOS AL TENER EL DISKETTE(ADF) METIDO.
+-Si no, busca un instalador nativo casro en http://ftp.grandis.nu/turran/FTP/Retroplay%20WHDLoad%20Packs/Commodore_Amiga_-_HD_Loaders_-_Games/ 
+-Si no, ya te toca tirar de JST para cargar los slaves de WHDLOAD.
+
+	PARA QUE VAYAN LOS JUEGOS DE WHDLOAD EN VERSIÓN NTSC:
+
+Ve a Storage:Monitors y arrastra el monitor NTSC a Devs:Monitors, y pon el chipset ECS (el OCS-A500 no cambia
+entre PAL y NTSC al vuelo).
+
+	PARA QUE SE VEAN LOS ICONOS DE WHLOAD:
+
+OPCIÓN 1: INSTALAR NEWICONS
+Nos lo bajamos de https://aminet.net/package/util/wb/NewIcons46, extraemos, copiamos C/Newicons a C:,
+copiamos Libs:ME/NewIcons.library a Libs:, y añadimos al final de S:Startup-Sequence:
+Run <>NIL: C:NewIcons
+Wait 1
+....Y aquí ya cargaríamos WB, o TinyLauncher o lo que sea.
+OJO: En algunos juegos que te descargues pre-instalados de Turran o Gamesnostalgia, no se verá el icono.
+Esto es porque se instaló con un tipo de icono distinto a su icono Newicons, como ColIcons, etc.
+Así que te vas al instalador WHDLoad del juego bajado de www.whdload.de, y sobreescribes el .info del juego preinstalado
+con el .newicon, .newicon2, .newfrank, etc... que seguramente venga en el paquete WHDLoad original.
+
+OPCIÓN 2: INSTALAR ICONLIB
+Bájate esto:  https://aminet.net/package/util/libs/IconLib_46.4
+De ahí, copia Libs/68000/icon.library a Libs:, y copia ThirdParty/RemLib a C:
+Ahora edita S:Startup-Sequence, y al principio del todo, añade:
+
+RemLib >NIL: icon.library
+
+...Eso descargará la icon.library de la ROM y hará que se cargue Libs:icon.library.
+Reinicia y ya debería verse los iconos de los juegos de WHDLoad sin problema.
+
+	PARA QUE SE PUEDAN SELECCIONAR LOS PRESETS DE A500, A600 y A1200 EN EN MENÚ DEL CORE
+
+Tenemos que tener los siguientes archivos en /media/fat/games/Amiga: 
+A500.rom (34.005), A600 (37.350), A1200 (40.068)
+
+UN STARTUP-SEQUENCE MÍNIMO PARA TINYLAUNCHER (ideal para sistemas con poca memoria)
+
+SetPatch >NIL:
+Stack 8192
+Makedir RAM:ENV
+Assign ENV: RAM:ENV
+Run <>NIL: C:NewIcons
+Wait 1
+SYS:Programs/TL/TinyLauncher.exe
+reboot
+
+DEBUGUEAR PROGRAMAS CON HRTMON
+--Bájate esta versión de HRTMON y ponla en /media/fat/HRTMON.ROM:
+https://github.com/nretro/Minimig-AGA_MiSTer/raw/refs/heads/MiSTer/releases/hrtmonV2.37WinUAE.zip
+(SÍ, va ahí, tirada en /media/fat/HRTMON.ROM tal cual).
+--Activa el HRTMON en las opciones del core.
+--Carga el programa que sea.
+--Cuando dé el gurú o lo que sea, pulsa F11 y pásale la foto a quien lo esté investigando.
+
+GUARDAR LA POSICIÓN DE LOS ARCHIVOS DE UN DIRECTORIO EN WB 1.3
+==============================================================
+
+Abre el drawer/directorio.
+Coloca los iconos exactamente donde quieras.
+Selecciona todos los iconos cuya posición quieras conservar. Puedes ir seleccionándolos manteniendo Shift.
+Con el botón derecho, abre la barra de menús.
+Ve a Special → Snapshot.
+
+RE-ASIGNAR DF0: EN KS 1.3/WB 1.3
+================================
+
+Es con:
+assign df0: remove
+assign df0: "" ;Esto lo asignaría al directorio actual.
+
+Recuerda que en WB 3.1 es con:
+assign df0: dismount
+
+ACCESO AL DIRECTORIO SHARED DESDE DENTRO DEL CORE MINIMIG
+=========================================================
+
+NOTA: El handler (o sea el archivo "L:MiSTerFileSystem") es normalmente para KS 3.1,
+      y para KS 1.3 tenemos que usar una versión especial, por eso nos bajamos
+      una cosa u otra según sea para un sistema 1.x o un 3.x.
+      Lo demás es igual.
+
+--Para KS 1.3/WB 1.3 nos bajamos:
+  El ADF del final de este hilo: https://misterfpga.org/viewtopic.php?t=2033
+
+--Para KS 3.1/WB 3.1 nos bajamos:
+  "MiSTer_share.lha" desde https://github.com/MiSTer-devel/Minimig-AGA_MiSTer/blob/MiSTer/extra/
+
+--Copiamos "MiSTerFileSystem" a L: y "dummy.device" a DEVS:
+
+--Metemos el MountList que trae el LHA al final del MountList del sistema:
+Copy MountList RAM:MiSTerMountList
+Copy DEVS:MountList RAM:MountList
+Join RAM:MountList RAM:MiSTerMountList AS RAM:MountListNew
+Copy RAM:MountListNew DEVS:MountList 
+
+--Montamos "share":
+mount share:
+
+METER ARCHIVOS EN UN HDF PARA ACCEDER DESDE EL MINIMIG
+(INNECESARIO: USA EL DIRECTORIO SHARED)
+======================================================
+
+-Instalamos pip3 que es el gestor de paquetes de python:
+sudo apt-get install python3-pip
+
+-Instalamos las amitools:
+sudo pip3 install amitools
+
+--Creamos el HDF y lo formateamos:
+
+rdbtool disco.hdf create size=8Mi + init rdb_cyls=1
+rdbtool disco.hdf fill name=DH1 dostype=DOS0 max_transfer=0x0001fe00 mask=0x7ffffffe
+xdftool disco.hdf open part=DH1 + format DISCO DOS0
+
+--Copiamos el directorio "juego" al HDF:
+
+xdftool disco.hdf open part=DH1 + write juego
+
+--Confirmamos que están las cosas dentro:
+
+rdbtool disco.hdf info
+xdftool disco.hdf open part=DH1 + list / all info
+
+METER ARCHIVOS EN UN ADF PARA ACCEDER DESDE EL MINIMIG
+(INNECESARIO: USA EL DIRECTORIO SHARED)
+======================================================
+
+-Instalamos pip3 que es el gestor de paquetes de python:
+sudo apt-get install python3-pip
+
+-Instalamos las amitools:
+sudo pip3 install amitools
+
+--Creamos el disco:
+xdftool utils.adf format Utilidades
+
+--Copiamos el directorio que queramos al disco:
+xdftool utils.adf write utils
+
+FECHA INCORRECTA EN KS 1.3 / WB 1.3
+===================================
+
+Debido al "Efecto 2000" del SetClock que trae esta versión del sistema, detecta fechas de los 70's.
+La solución es usar el SetClock 34.3 que se descarga de aquí: https://www.amigaforever.com/classic/download
+Sustituye C:SetClock por la versión corregida y ya.
+
+EMULACIÓN DE JOYSTICK USANDO EL TECLADO EN EL CORE MINIMIG
+==========================================================
+
+Antes de que funcione el teclado como un joystick, debes configurar las teclas que quieres que se usen.
+Para ello, en el menú principal de la MiSTer, ve a "Define Joypad Buttons" y ahí define
+qué teclas quieres usar como si el teclado fuese un joystick.
+Recomiendo: A >Alt, B->Ctrl, X->Shift, Y->Windows.
+
+Luego, en el core, debes pulsar la tecla "Scroll Lock" ("SCRLK") y cuando te salga "Kbd mode: Joy 1" ya debería funcionar.
+
+En el README del core pone que se usan los cursores, Ctrl y Alt, pero son notas antiguas, eso ya no es así,
+tienes que establecer las teclas que quieras usar en el menú de la MiSTer como he dicho, no hay unas teclas fijas ya.
+
+*********Compilar programas en ensamblador de Amiga desde Linux*****************************************
+
+--Instalamos el compilador:
+git clone --depth 1 https://github.com/mbitsnbites/vasm-mirror.git
+cd vasm-mirror
+make CPU=m68k SYNTAX=mot -j10
+sudo install -m755 vasmm68k_mot /usr/local/bin/
+
+--Creamos un pequeño archivo de pruebla llamado "test.s" con este contenido:
+
+section code,code
+
+start:
+        moveq   #0,d0
+        rts
+
+--Lo compilamos así:
+vasmm68k_mot -m68000 -kick1hunks -Fhunkexe -nosym -o test test.s
+
+--Comprobamos que el resultado es un ejecutable de Amiga con "file test" que nos dirá:
+test: AmigaOS loadseg()ble executable/binary
+
+*********Compilar programas en C de Amiga desde Linux************************************
+
+--Instalamos el compilador:
+
+sudo apt install git make curl gcc g++ flex bison \
+    gettext autoconf rsync libreadline-dev
+
+git clone --depth 1 https://github.com/AmigaPorts/m68k-amigaos-gcc
+cd m68k-amigaos-gcc
+
+make update
+make all -j8 PREFIX=$HOME/amiga-gcc
+
+--Metemos su directorio de instalación en el PATH:
+
+export PATH="$HOME/amiga-gcc/bin:$PATH"
+
+--Compilamos el programa:
+
+m68k-amigaos-gcc -m68000 -Os -mcrt=nix13 \
+    -o programa programa.c
+
+*********Evitar que nos salga el diálogo al lanzar un juego de WHDLoad*******************
+
+Añadimos a s:whdload.prefs:
+
+SplashDelay=0
+ConfigDelay=0
+ReadDelay=0
+
+*********APAGAR SONIDO DE DISKETERA EN KICKSTART 1.3*************************************
+
+El típico "NoClick" es para KS 2.0+ y en KS 1.x da un Gurú, así que se usa "TrackSalve", que puedes bajar de Aminet.
+Copia el ejecutable "tracksalve" a c:, y luego sólo es hacer:
+tracksalve 0 n
+...Lo puedes meter en el startup sequence.
+...Puedes ver la ayuda con "tracksalve ?"
+...Si tuvieras que aplicárselo a otra disketera, sería con "tracksalve 1 n", etc
+
+*********QUITAR DECORACIONES DE PANTALLA EN MIGHT & MAGIC II*******************************
+
+En hexedit, nos vamos a la dirección 0x28BBE y cambiamos "3B 7C 00 0F FF AC" por "3B 7C 01 0F FF AC"
+Lo que hacemos es que, como MM2 abría su Screen como CUSTOMSCREEN normal,
+bastaba con añadirle el flag SCREENQUIET y listo.
+
+Y si queremos arreglar tanto esto de las decoraciones esas como la velocidad de la música en KS 1.3,
+de una sola pasada podemos hacerte esto al ejecutable "mm2":
+
+printf '\x01'     | dd of=mm2 bs=1 seek=$((0x28BBE)) conv=notrunc
+printf '\x00\x30' | dd of=mm2 bs=1 seek=$((0x277EC)) conv=notrunc
+printf '\x00\x18' | dd of=mm2 bs=1 seek=$((0x277EE)) conv=notrunc
+printf '\x00\x0C' | dd of=mm2 bs=1 seek=$((0x277F0)) conv=notrunc
+printf '\x00\x06' | dd of=mm2 bs=1 seek=$((0x277F2)) conv=notrunc
+printf '\x00\x12' | dd of=mm2 bs=1 seek=$((0x27800)) conv=notrunc
+
+*********ISHAR 1 OCS EN WB 1.3********************
+
+No hace falta parchear el ejecutable, ahora que sabemos que podemos cancelar el assign de DF0.
+Así que simplemente hay que hacer:
+
+assign df0: remove
+assign df0: ""
+assign saves: saves
+
+t.x
+
+*********PARCHEAR CASTLE MASTER PARA QUE NO PRESENTE EL MENÚ DE CONSOLA DE SELECCIÓN DE IDIOMA Y ASÍ PODERLO LANZAR DESDE UN ICONO*********
+
+Parcheamos el ejecutable "cm" del crack de PNA así:
+printf '\x70\x45\x60\x2e' | dd of=cm bs=1 seek=182 conv=notrunc
+
+*********SALTAR CON EL SEGUNDO BOTÓN EN TINY BOBBLE**************************************
+
+Es con CUSTOM2=3, no viene en los docs...
+
+*********GUILD OF THIEVES EN AMIGA1200 SIN WHDLOAD***************************************
+
+TUDE FMODE=1x BLANKVIEW CHIPSET=OLD CACHES=NONE <NIL: >NIL:
+
+(Lo que suele arreglar las pantallas distorsionadas es la combinación "FMODE=1x BLANKVIEW",
+ una de ellas por separado no suele arreglarlo). 
+
+*********LOST VIKINGS EN AMIGA1200 SIN WHDLOAD*******************************************
+
+TUDE FMODE=1x BLANKVIEW NOFASTMEMORY CACHES=NONE <NIL: >NIL:
+
+(Al quitarle la FastMem, evitamos distorsiones de audio en las transiciones de pantalla).
+
+*********SCRIPT DE LANZAMIENTO DE AMBERSTAR PARA AMIGA1200*******************************
+
+tude fmode=1x blankview nofastmemory caches=none <NIL: >NIL:
+
+PAL
+assign Amberstar_A: Amberfiles
+assign Amberstar_B: Amberfiles
+assign Amberstar_C: Amberfiles
+Amberload
+
+; ¡Y RECUERDA QUE ESTE JUEGO SÓLO FUNCIONA BIEN SI SE LANZA DESDE SU ICONO ORIGINAL!
+; SI NO, DA UN ERROR DE LECTURA CUANDO VAS A EMPEZAR LA PARTIDA, ASÍ NO SE PUEDE LANZAR DESDE LA CLI.
+
+*********ULTIMA 5 / ULTIMA V WHDLOAD CON LOS GRÁFICOS CORRECTOS**************************
+
+El problema es que el juego tiene un archivo llamado "data/ruptile.", así acabado en punto.
+Eso al extraerse en un volúmen FAT32 (como el shared de Linux) es extraído como "data/ruptile", sin el punto.
+Al cargar el juego con WHDLoad, ese archivo no lo encuentra pero tira para adelante y los gráficos salen mal.
+Lo que hay que hacer es descomprimir el LHA desde un volúmen de Amiga, NO desde el shared, o bien
+una vez que tienes el juego pasado a un volúmen de Amiga, renombrar "data/ruptile" a "data/ruptile."
+y ya se ve bien.
+
+*********EYE OF THE BEHOLDER SIN WHDLOAD CON AUTOMAPA EN INGLÉS**************************
+
+--Buscamos en TURRAN FTP "eob automap" (nos saldrá "EOB1&2_ECS_AGA_AUTOMAP_V1_12_WHD.lha" o similar)
+  y nos bajamos la última versión disponible
+
+--Usamos renombramos "data-ecs" o "data-vga" (dependiendo de si queremos la versión ECS o la AGA)
+  a "EyeOfTheBeholder", lo del raíz lo podemos borrar tranquilamente.
+
+--Editamos "languages/eob1.language" y cambiamos FR por GB
+
+--Lanzamos con:
+
+assign libs: libs
+assign fonts: fonts
+eob
+assign libs: sys:libs
+assign fonts: sys:fonts
+
+..Y si no queremos ver la intro, ejecutaríamos "eob2" en vez de "eob".
+El automapa se saca con TAB.
+
+*********PERSONAL NIGHTMARE DESDE DISCO DURO EN WB 1.3 SIN WHDLOAD***********************
+
+--Copiamos los contenidos de los tres discos a un directorio del disco duro.
+
+--Nos bajamos "SetPrefs" de Aminet (https://aminet.net/package/util/cli/SetPrefs) y copiamos el ejecutable a C:
+  (SetPrefs lo usamos para poner el modo de 60 columnas que el juego necesita, porque si no, se ve el texto "apeguñao").
+
+--Creamos este script de lanzamiento:
+
+assign df0: remove
+assign df0: ""
+
+assign DISK0: ""
+assign DISK1: ""
+assign DISK2: ""
+assign DISK3: ""
+
+assign SYS: ""
+
+setprefs >nil: devs/system-configuration
+run DOSBOOT:exc_40
+
+*********POOL OF RADIANCE DESDE WB 1.3***************************************************
+
+El juego viene preparado para instalarse en disco duro y que se juegue lanzándolo desde una consola,
+pero no para jugar desde un icono, porque al hacerlo da un gurú antes de llegar al menú (da un gurú).
+Así que para evitarlo, la idea es que el script asciado al icono sea un "falso script", que lo que hará es
+lanzar una consola desde la que se ejecutará el script de lanzamiento del juego.
+Seguimos estos pasos:
+
+--Instalamos el juego (es sólo copiar el contenido de los diskettes a un directorio del disco duro,
+no hace falta que ejecutes su programa de instalación, hace lo mismo).
+
+--Creamos el script del icono, que simplemente tendrá este contenido:
+
+newcli from jugar
+
+--Creamos el script de lanzamiento del juego en sí, que llamamos "jugar":
+
+assign poolgame: ""
+assign pooldata: ""
+assign poolsave: ""
+assign fonts: fonts
+
+stack 8000
+sys:system/fastmemfirst
+program
+
+assign poolgame:
+assign pooldata:
+assign poolsave:
+assign fonts: sys:fonts
+
+*********CREAR ICONOS PARA WB 1.x********************************************************
+
+--Instalamos imagemagick:
+sudo apt-get install imagemagick
+
+--Clonamos el repo de la utilidad:
+git clone --depth 1 https://github.com/neildavis/amiga_asmdev_workflow.git
+
+--Editamos scripts/amiga-icon-converter.py, comentamos la llamada a "img.resize" (sólo hay una)
+  y en su lugar hacemos:
+  
+if img.size != (icon_width, icon_height):
+    raise ValueError("La imagen no tiene las dimensiones indicadas")
+
+--Le pedimos a la IA que nos la pase a 4 colores así (le adjuntamos la imágen original en este mensaje):
+
+Pásame esta imagen (y que quede bonito a pesar de la reducción de colores) a los 4 colores de la paleta de WB 1.3 que son:
+#000000, #FFFFFF, #0055FF, #FF8800
+
+Prepárame la imagen para que se vea bien cuando luego le baje la resolución para hacer un icono.
+
+--Redimensionamos la imágen a algo razonable para el WB 1.3, sin tocal ni su paleta y evitando dithering (de ahí el "+dither"):
+magick ~/Downloads/prince.png -resize 120x50! -filter point imagen_preparada.png
+...O bien, si no queremos conservar el dithering que le mete la IA:
+magick imagen_original.png -resize 120x50! +dither imagen_preparada.png
+
+--Creamos el icono:
+python3 scripts/amiga-icon-converter.py --palette 1 --type 4 --width 120 --height 50 --output "PrinceOfPersia.info" imagen_preparada.png
+
+--Metemos el icono en un ADF para "subírselo" al Amiga:
+rm icons.adf && xdftool icons.adf create + format ICONS DOS0 + write "PrinceOfPersia.info"
+
+--Antes de que el icono funcione, tenemos que seleccionarlo, darle en el menú de arriba a Workbench->Info,
+  escribir en "Default Tool": "C:IconX"
+  escribir en "Tool Types": "WINDOW=NIL:" 
+  ..Y darle a SAVE.
+
+*********CAMBIAR ICONOS DE WB DE TIPO TOOL A TIPO PROJECT (PARA QUE EJECUTEN UN SCRIPT)**
+
+printf '\x04' | dd of="Mind Walker.info" bs=1 seek=$((0x30)) conv=notrunc
+
+y comprobamos con:
+
+xxd -s 0x30 -l 1 "Mind Walker.info"
+
+*********PROTRACKER: Establecer los directorios de MODs, Songs, Samples, etc************
+
+Nos vamos a SETUP, pulsamos el botón 2, y ahí establecemos los directorios.
+Es fundamental establecer también el directorio "PTDIR:" o no podremos salvar la configuración.
+Al acabar, le damos al botón 1, y allí a "Save Config".
+
+Se sale de Protracker con ALT+Q.
+
+**********DELUXE PAINT III***************************************************************
+
+--Para instalarlo simplemente es copiar el contenido de los tres discos al directorio que quieras
+  del disco duro.
+  
+--Para que se vean las animaciones del drawer "Anim" al hacer doble click sobre ellas,
+  editamos su INFO y ponemos la DEFAULT TOOL apuntando a la ruta del ejecutable del Deluxe Paint en nuestro disco duro.
+  
+--Para ver una animación "seguida", cargamos el programa "Play" y le damos a "DH0" y navegamos hasta donde la tengamos. 
+
+********CONFIGURAR EL TECLADO EN EL CORE DE AMIGA PARA USAR UN TECLADO DE PC EN ESPAÑOL**********
+
+Nos bajamos este archivo:
+http://aminet.net/util/wb/Win95e_V2.lha 
+... Y lo mandamos a fat/games/amiga/shared
+
+Ahora cargamos el ADF llamado INSTALLRTG.ADF, y dentro de él ejecutas INSTALLSHARE, que montará el directorio fat/games/amiga/shared, haciéndolo accesible desde Amiga.
+
+Una vez hecho esto, nos vamos al CLI (GoShell en AG+) y hacemos:
+
+mister:
+lha x win95e_v2.lha
+copy win95e devs:keymaps
+
+Y ahora nos vamos a Preferences/Input, y seleccionamos el mapa win95e. ¡Y ya está!
+
+********JUEGOS CDTV*********************************************************************
+
+Tenemos que tener en /media/fat/games/Amiga los ficheros:
+-cdtv.rom, que es el "kick34005.CDTV.rom" renombrado.
+-cdtv_ext.rom, que es el "CDTV Extended-ROM v1.0 (1991)(Commodore)(CDTV)[!].rom" renombrado.
+
+Entonces y sólo entonces te dejará elegir "Start CDTV Game" y también "Load Preset -> CDTV".
+
+********JUEGOS CD32*********************************************************************
+
+Tenemos que tener en /media/fat/games/Amiga los ficheros:
+-cd32.rom, que es el "Kickstart v3.1 r40.060 (1993-05)(Commodore)(CD32)[!].rom" renombrado.
+-cd32_ext.rom, que es el "CD32 Extended-ROM r40.60 (1993)(Commodore)(CD32).rom" renombrado.
+
+Entonces y sólo entonces te dejará elegir "Start CD32 Game" y también "Load Preset -> CD32".
+
+********INSTALAR LAS KICKSTART PARA WHDLOAD*********************************************
+
+Tienes las ROMs ya preparadas en shared/Kickstarts
+
+Cargas el ADF llamado INSTALLRTG.ADF, y dentro de él ejecutas INSTALLSHARE, que montará el directorio fat/games/amiga/shared, haciéndolo accesible desde Amiga.
+
+Una vez hecho esto, nos vamos al CLI (GoShell en AG+) y hacemos:
+
+makedir devs:kickstarts
+mister:
+cd kickstarts
+copy ALL to devs:kickstarts
+
+********Añadir juegos al AGS (Arcade Game Selector)**************************************
+
+El AGS escanea todos los directorios que acaben en .ags, así que puedes crear el directorio "Juegos.ags" y dentro de él
+los directorios "A.ags", "B.ags", "C.ags", etc...
+Y en cada directorio de cada letra, cada juego tendrá su "Nombre del juego.run"
+(OJO: con permiso de ejecución que le damos con "PROTECT fichero +SE"),
+su icono en "Nombre del juego.iff" y su texto de información "Nombre del juego.txt"
+
+Puedes bajarte los thumbnails de todos los juegos en formato compatible con OCS de:
+https://github.com/henrikstengaard/eab-whdload-games-ocs-menu-package.git
+
+********ACTUALIZAR LA DISTRO AMIGA AGS+**************************************************
+
+-Pones el LHA de la actualización en fat/games/amiga/shared
+-Ahora arrancas el AGS+, cargas el ADF llamado INSTALLRTG.ADF, y dentro de él ejecutas INSTALLSHARE, que montará el directorio fat/games/amiga/shared, haciéndolo accesible desde Amiga.
+RECUERDA que tienes que marcar lo de VENTANA->MOSTRAR->TODOS LOS FICHEROS para poder ver los archivos de la carpeta SHARED.
+-Abres el LHA de actualización con el mARK (en la barra de arriba), lo descomprimes a RAM:, y dentro hay un script de actualización.
+Se ejecuta y ya.
