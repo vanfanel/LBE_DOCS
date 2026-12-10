@@ -8,6 +8,15 @@ NOTA: Instrucciones originales de https://docs.gamebub.net/user-guide/firmware-u
 --Conecta la consola por USB al ordenador y aparecerá una unidad llamada "GAME BUB".
   Copia a ella el archivo .uf2 del firmware y ya.
 
+FLASHEAR FIRMWARE DESDE LA CONSOLA DE COMANDOS
+==============================================
+
+sudo ~/esptool-env/bin/esptool.py \
+    --chip esp32s3 \
+    --port /dev/ttyACM0 \
+    --baud 921600 \
+    write_flash 0x0 handheld-rev4-release-v1.1.0.bin
+
 LOS JUEGOS NO VAN BIEN!!!
 =========================
 NOTA: Instrucciones originales de https://docs.gamebub.net/user-guide/playing-games/#custom-bios-files
