@@ -472,10 +472,23 @@ mount -o loop,offset=32256 dos622.vhd /mnt
 
 --Evitar "drifting" con joystick con DPAD digital solamente: Poner "Joystick Axes" a "Count 8+141".
 
---Parche Lemmings para que siempre detecte la ADLIB (aunque no evita que se salte notas si te pasas con la velocidad):
-  En VGALEMMI.EXE ponemos estos bytes así con HEXEDIT:
-  0x07A1 = 9D
-  0x07A2 = 9C
+--Parche para prevenir error "Divide by zero" en Monkey Island EGA en castellano con CPUs rápidas,
+  para ser aplicado sobre el MONKEY.EXE EGA en castellano con SHA-1:
+  18dd981f3b9eefc0ee184870cc6a31d2310e76f3 
+
+# Fix Runtime Error R6003 (Integer divide by zero)
+printf '\xb1\x03\xd3\xe8\x90\x90' | dd of=MONKEY.EXE bs=1 seek=$((0x12E87)) conv=notrunc status=none
+
+# Fix AdLib timing
+printf '\x50\x86\xe0\xba\x88\x03\xee\xb9\x06\x00\xec\xe2\xfd\x86\xe0\x42\xee\x4a\xb9\x23\x00\xec\xe2\xfd\x58\x90' | dd of=MONKEY.EXE bs=1 seek=$((0x1363E)) conv=notrunc status=none
+
+# Fix AdLib detection
+printf '\x53\x51\xb8\x00\x01\xe8\xd1\xfa\xb8\x60\x04\xe8\xcb\xfa\xb8\x80\x04\xe8\xc5\xfa\xba\x88\x03\xec\x88\xc3\xb8\xff\x02\xe8\xb9\xfa\xb8\x21\x04\xe8\xb3\xfa\xb9\x64\x00\xec\xe2\xfd\x88\xc7\xb8\x60\x04\xe8\xa5\xfa\xb8\x80\x04\xe8\x9f\xfa\x33\xc0\xf6\xc3\xe0\x75\x0a\x80\xe7\xe0\x80\xff\xc0\x75\x02\xb0\x01\x59\x5b\x1f\xcb' | dd of=MONKEY.EXE bs=1 seek=$((0x13B5A)) conv=notrunc status=none
+
+--Para que en el Monkey 2 vaya bien el sonido y música con CPUs rápidas, no andes con parches ni con historias:
+  Usa la versión CD del 94, que la hay en castellano y además no tiene la protección esa del principio, no se necesita ni crackearla.
+  (La tienes en la copia de seguridad del disco duro de MS-DOS 6.22, pero por si la pierdes, está en Archive y la puedes buscar
+   como "monkey island 2 castellano", viene con toda la purria del Scummvm pero te copias sólo el EXE junto con los 000, 001, IMS y ya).
 
 NOTAS CORE PC8801
 =================
