@@ -490,6 +490,22 @@ printf '\x53\x51\xb8\x00\x01\xe8\xd1\xfa\xb8\x60\x04\xe8\xcb\xfa\xb8\x80\x04\xe8
   (La tienes en la copia de seguridad del disco duro de MS-DOS 6.22, pero por si la pierdes, está en Archive y la puedes buscar
    como "monkey island 2 castellano", viene con toda la purria del Scummvm pero te copias sólo el EXE junto con los 000, 001, IMS y ya).
 
+--Para correr en el Alone in the Dark en castellano usando SHIFT en vez de andar pulsando arriba dos veces rápido:
+----Verificamos el SHA1 de INDARK.CC1 con "sha1sum INDARK.CC1". Debe darnos:
+d17aef6f4602f7f4c2bb4f7d5465587d413432e9
+----Parcheamos con:
+dd if=INDARK.CC1 of=INDARK.CC1 bs=10460 count=1 iflag=skip_bytes,fullblock oflag=seek_bytes skip=$((0xE552)) seek=$((0xE59D)) conv=notrunc
+
+printf '\x00\x00\xe5\x63\x00\x00\xe7\x0a\x00\x00\xf4\x71\x00\x00\xf9\xb8\x00\x00\xfe\x62\x00\x01\x01\xa5\x00\x01\x04\x38\x00\x01\x06\xed\x00\x01\x09\x77\x00\x01\x0c\xc7\x00\x01\x0d\x25\x00\x01\x0d\x83\x00\x01\x0d\xe1\x00\x00\xe5\x5b\x00\x00\xe5\xb6' | dd of=INDARK.CC1 bs=1 seek=6 conv=notrunc
+
+printf '\xb6\x01' | dd of=INDARK.CC1 bs=1 seek=$((0x81)) conv=notrunc
+
+printf '\x1e\x56\xcb\x90\x51' | dd of=INDARK.CC1 bs=1 seek=$((0x267)) conv=notrunc
+
+printf '\x01\x89\x02' | dd of=INDARK.CC1 bs=1 seek=$((0xE2B4)) conv=notrunc
+
+printf '\x00\x00\x4d\x00\x8e\xc3\x81\xc6\x35\x00\xbf\x64\xa5\xb9\x0c\x00\xf3\xa5\xb0\x90\xb9\x1e\x00\xf3\xaa\x8d\x87\x63\x26\xfa\x8e\xd0\xbc\x58\x04\xfb\x53\x31\xc0\x50\x8e\xc5\x8e\xdd\x89\xc3\x89\xc1\x89\xc2\x89\xc5\x89\xc6\x89\xc7\xcb\xc4\x1e\xfe\x7c\x26\xc7\x47\x74\x04\x00\xf7\x06\xc4\x74\x02\x00\x74\x46\x26\xff\x47\x74\xeb\x40' | dd of=INDARK.CC1 bs=1 seek=$((0xE54C)) conv=notrunc
+
 NOTAS CORE PC8801
 =================
 
