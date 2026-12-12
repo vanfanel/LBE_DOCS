@@ -547,30 +547,22 @@ de:
 https://download.file-hunter.com/Games/MSX1/ROM/
 ..Y tras descomprimirlo, lo copiamos como: ROM/extensions/gm2.rom
 
---Entramos en ROM/extensions/ y descomprimimos un fichero que tenemos que descomprimir con: gunzip mfrsd.gz
+--Entramos en ROM/extensions/ y descomprimimos un fichero que tenemos que descomprimir con: gunzip mfrsd.rom.gz
 
 --Nos vamos a MSX_MiSTer/tools/CreateMSXpack
 
---Parcheamos una ROM de nuestra máquina, el Panasonic A1WSX, para que las teclas de mi teclado americado
-  estén en su sitio y para tener "backslash" en vez de "yen" (y así no tener que usar YENSLASH.COM):
+--Parcheamos una ROM de nuestra máquina, el Panasonic A1WSX, para tener "backslash"
+  en vez de "yen" (y así no tener que usar YENSLASH.COM):
 
-# Teclado US
-printf '%s' ')!@#$%^&*(' | dd of=ROM/machines/panasonic/fs-a1wsx_basic-bios2p.rom bs=1 seek=$((0x0DC9)) conv=notrunc status=none
-
-printf '%b' '\x2d\x3d\x5c\x5b\x5d\x3b\x27\x60\x2c\x2e\x2f\xff' | dd of=ROM/machines/panasonic/fs-a1wsx_basic-bios2p.rom bs=1 seek=$((0x0DE3)) conv=notrunc status=none
-
-printf '%b' '\x5f\x2b\x7c\x7b\x7d\x3a\x22\x7e\x3c\x3e\x3f\xff' | dd of=ROM/machines/panasonic/fs-a1wsx_basic-bios2p.rom bs=1 seek=$((0x0DEF)) conv=notrunc status=none
-
-# Sustituir YEN por BACKSLASH
 printf '%b' '\x00\x00\x80\x40\x20\x10\x08\x00' | dd of=ROM/machines/panasonic/fs-a1wsx_basic-bios2p.rom bs=1 seek=$((0x1E9F)) conv=notrunc status=none
 
 --Actualizamos el SHA1 de la ROM que hemos parcheado en el XML del Panasonic_FS-A1WSX:
-sed -i 's/f4433752d3bf876bfefb363c749d4d2e08a218b6/21cbec8d6a9cf767b31c047943881296803cb025/g' Computer/Panasonic/Panasonic_FS-A1WSX.xml
+sed -i 's/f4433752d3bf876bfefb363c749d4d2e08a218b6/2a9f6d58bc68f9ff8a36472f6995cb44e59a943d/g' Computer/Panasonic/Panasonic_FS-A1WSX.xml
 
 --Creamos las máquinas y los cartuchos de extensión:
 python3 createComp.py
 python3 createDev.py
-...Nos creará como 218 máquinas, algunas con ROMs raras no se crean, da igual.
+...Nos creará como 224 máquinas, algunas con ROMs raras no se crearán, da igual.
 
 --Copiamos el directorio MSX con todo lo que tiene dentro a la SD de la MiSTer:
 scp -r MSX root@192.168.137.251:/media/fat/games/MSX/
