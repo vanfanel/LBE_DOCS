@@ -914,6 +914,18 @@ así que descarga el paquete de libpng12 de aquí:
 http://snapshot.debian.org/archive/debian/20160413T160058Z/pool/main/libp/libpng/libpng12-0_1.2.54-6_amd64.deb
 E instálalo con "sudo dpkg -i" y ya debería funcionar en un Debian reciente.
 
+*********COMPILAR MISTER MAIN************************************************************
+
+--Instalamos dependencias previas:
+sudo apt install build-essential wget xz-utils
+
+--Instalamos el crosscompilador localmente en el directorio de los sources:
+source setup_default_toolchain.sh
+
+--Compilamos:
+make clean
+make -j10
+
 *********CORES DUALRAM*******************************************************************
 
 Si activas la opción "" en update_all, te instalará tanto los core singleRAM como los dualRAM, por lo que tendrás duplicidades.
