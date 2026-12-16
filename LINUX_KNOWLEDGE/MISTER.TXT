@@ -508,9 +508,9 @@ printf '\x1d' | dd of=BCRACERS.EXE bs=1 seek=$((0x2188C)) conv=notrunc
 # Joystick: habilitar cuatro botones
 printf '\x0f' | dd of=BCRACERS.EXE bs=1 seek=$((0x3BD1A)) conv=notrunc
 
-# Acelerar y frenar con botones 1 y 2 del joystick
-printf '\xf6\x05\x70\xbb\x00\x00\x01\x74' | dd of=BCRACERS.EXE bs=1 seek=$((0x2169D)) conv=notrunc
-printf '\xf6\x05\x70\xbb\x00\x00\x02\x74' | dd of=BCRACERS.EXE bs=1 seek=$((0x216AF)) conv=notrunc
+# Acelerar y frenar con botones 2 y 1 del joystick respectivamente
+printf '\xf6\x05\x70\xbb\x00\x00\x02\x74' | dd of=BCRACERS.EXE bs=1 seek=$((0x2169D)) conv=notrunc
+printf '\xf6\x05\x70\xbb\x00\x00\x01\x74' | dd of=BCRACERS.EXE bs=1 seek=$((0x216AF)) conv=notrunc
 
 # Atacar y turbo con los botones 3 y 4 del joystick
 printf '\x04' | dd of=BCRACERS.EXE bs=1 seek=$((0x21914)) conv=notrunc
