@@ -464,8 +464,8 @@ scp /usr/share/consolefonts/Lat2-TerminusBold24x12.psf.gz root@192.168.207.xxx:/
 Si queremos autologin, ahí mismo en /etc/inittab, buscamos "agetty" y dejamos la segunda línea de "agetty" así:
 console::respawn:/sbin/agetty --nohostname -L -a root tty1 linux
 
-NOTAS CORE AO486
-================
+NOTAS CORE 486 (AO486 / Z486)
+=============================
 
 --Montar el VHD de MSDOS:
 mount -o loop,offset=32256 dos622.vhd /mnt
@@ -489,6 +489,36 @@ printf '\x53\x51\xb8\x00\x01\xe8\xd1\xfa\xb8\x60\x04\xe8\xcb\xfa\xb8\x80\x04\xe8
   Usa la versión CD del 94, que la hay en castellano y además no tiene la protección esa del principio, no se necesita ni crackearla.
   (La tienes en la copia de seguridad del disco duro de MS-DOS 6.22, pero por si la pierdes, está en Archive y la puedes buscar
    como "monkey island 2 castellano", viene con toda la purria del Scummvm pero te copias sólo el EXE junto con los 000, 001, IMS y ya).
+
+--Para mejorar los controles del BC Racers (versión diskettes):
+
+#Comprobamos el SHA256 del EXE original:
+sha256sum BCRACERS.EXE
+#Nos tiene que dar:
+8a2c0fcc40ca7bcfa6467d29ee411372910cd0bd79ece0862a80a0e0aad4371e
+
+#Usar los cursores del teclado para acelerar/frenar y girar:
+printf '\x48' | dd of=BCRACERS.EXE bs=1 seek=$((0x21503)) conv=notrunc
+printf '\x50' | dd of=BCRACERS.EXE bs=1 seek=$((0x21517)) conv=notrunc
+printf '\x4b' | dd of=BCRACERS.EXE bs=1 seek=$((0x2152B)) conv=notrunc
+printf '\x4d' | dd of=BCRACERS.EXE bs=1 seek=$((0x2153F)) conv=notrunc
+#Poner el ataque en el CTRL en vez de TAB:
+printf '\x1d' | dd of=BCRACERS.EXE bs=1 seek=$((0x2188C)) conv=notrunc
+
+# Joystick: habilitar cuatro botones
+printf '\x0f' | dd of=BCRACERS.EXE bs=1 seek=$((0x3BD1A)) conv=notrunc
+
+# Acelerar y frenar con botones 1 y 2 del joystick
+printf '\xf6\x05\x70\xbb\x00\x00\x01\x74' | dd of=BCRACERS.EXE bs=1 seek=$((0x2169D)) conv=notrunc
+printf '\xf6\x05\x70\xbb\x00\x00\x02\x74' | dd of=BCRACERS.EXE bs=1 seek=$((0x216AF)) conv=notrunc
+
+# Atacar y turbo con los botones 3 y 4 del joystick
+printf '\x04' | dd of=BCRACERS.EXE bs=1 seek=$((0x21914)) conv=notrunc
+printf '\x08' | dd of=BCRACERS.EXE bs=1 seek=$((0x217D9)) conv=notrunc
+
+# Reubicaciones DOS/4GW
+printf '\x70\xbb' | dd of=BCRACERS.EXE bs=1 seek=$((0x6751)) conv=notrunc
+printf '\x70\xbb' | dd of=BCRACERS.EXE bs=1 seek=$((0x6761)) conv=notrunc
 
 --Para correr en el Alone in the Dark en castellano usando SHIFT en vez de andar pulsando arriba dos veces rápido:
 ----Verificamos el SHA1 de INDARK.CC1 con "sha1sum INDARK.CC1". Debe darnos:
