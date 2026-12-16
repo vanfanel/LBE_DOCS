@@ -516,9 +516,19 @@ printf '\xf6\x05\x70\xbb\x00\x00\x01\x74' | dd of=BCRACERS.EXE bs=1 seek=$((0x21
 printf '\x04' | dd of=BCRACERS.EXE bs=1 seek=$((0x21914)) conv=notrunc
 printf '\x08' | dd of=BCRACERS.EXE bs=1 seek=$((0x217D9)) conv=notrunc
 
+# Joystick: direccion digital
+printf '\x80\x3d\x72\xbb\x00\x00\x01\x73' | dd of=BCRACERS.EXE bs=1 seek=$((0x216c1)) conv=notrunc
+printf '\x80\x3d\x72\xbb\x00\x00\x03\x76' | dd of=BCRACERS.EXE bs=1 seek=$((0x216d3)) conv=notrunc
+
+# Joystick: posicion neutra ante errores de lectura
+printf '\xeb\x21' | dd of=BCRACERS.EXE bs=1 seek=$((0x3bd23)) conv=notrunc
+printf '\xb8\x00\x02\x00\x00\xeb\xd8' | dd of=BCRACERS.EXE bs=1 seek=$((0x3bd46)) conv=notrunc
+
 # Reubicaciones DOS/4GW
 printf '\x70\xbb' | dd of=BCRACERS.EXE bs=1 seek=$((0x6751)) conv=notrunc
 printf '\x70\xbb' | dd of=BCRACERS.EXE bs=1 seek=$((0x6761)) conv=notrunc
+printf '\x72\xbb' | dd of=BCRACERS.EXE bs=1 seek=$((0x6741)) conv=notrunc
+printf '\x72\xbb' | dd of=BCRACERS.EXE bs=1 seek=$((0x6731)) conv=notrunc
 
 --Para correr en el Alone in the Dark en castellano usando SHIFT en vez de andar pulsando arriba dos veces rápido:
 ----Verificamos el SHA1 de INDARK.CC1 con "sha1sum INDARK.CC1". Debe darnos:
