@@ -470,7 +470,7 @@ NOTAS CORE 486 (AO486 / Z486)
 --Montar el VHD de MSDOS:
 mount -o loop,offset=32256 dos622.vhd /mnt
 
---Evitar "drifting" con joystick con DPAD digital solamente: Poner "Joystick Axes" a "Count 8+141".
+--Evitar "drifting" con joystick con DPAD digital solamente: Poner "Joystick Axes" a "Count 0+256".
 
 --Parche para prevenir error "Divide by zero" en Monkey Island EGA en castellano con CPUs rápidas,
   para ser aplicado sobre el MONKEY.EXE EGA en castellano con SHA-1:
