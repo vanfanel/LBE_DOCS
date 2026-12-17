@@ -1035,6 +1035,23 @@ vsync_adjust=2
 Lo que hace es que los modos de vídeo precisos se calculan tomando como base el modo 1080p a 60Hz.
 Esto es necesario por un error de cálculo al usar vsync_adjust=2 con estos cores: se calcula mal sin especificar este modo base.
 
+***********Ghosts'n'Goblins Enhanced Arcade (agacharse y subir escaleras sin problemas)**************
+
+--Nos lo bajamos ya parcheado de Retrogametalk. 
+
+--Extraemos gngenh.zip y lo copiarmos a /media/fat/games/mame/
+
+--Hacemos una copia del MRA original de Ghosts 'n Goblins, que llamaremos "Ghosts 'n Goblins Enhanced.mra".
+
+--Editamos el MRA y en él cambiamos:
+----El nombre del ZIP
+----Los nombres y CRC32 de las dos ROMs que cambian:
+"mm_c_03" pasa a ser "mm_c_03enh" con CRC32: ab30bc6d
+"mm_c_05" pasa a ser "mm_c_05enh" con CRC32: 7a60a968
+----El MD5 global (md5="none")
+
+--¡YA ESTÁ! ¡Deberíamos poder cargar el juego mediante el nuevo MRA "Ghosts 'n Goblins Enhanced"!
+
 ***********Core SUN-2******************************************************
 
 --Tienes imágenes listas de SunOS 4 aquí: https://archive.org/download/MiSTer_Sun
