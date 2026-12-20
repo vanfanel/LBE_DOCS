@@ -152,7 +152,9 @@ o lo que quieras. PERO tienen las versiones de las ROMs tienen que coincidir con
 unos juegos te van a coincidir con el DAT de un core, y otros con el DAT de otro core. Así que HAZLO CON "MANUAL SCAN" COMO SE HA EXPLICADO
 ANTES.
 
-Para tener carátulas (thumbnails) debes hacer que LAKKA añada los juegos a una PLAYLIST, luego tenemos dos opciones:
+					CARÁTULAS (THUMBNAILS)
+
+Debes hacer que LAKKA añada los juegos a una PLAYLIST, luego tenemos dos opciones:
 La más sencilla es conectar el sistema a Internet, e ir a Main Menu->Online Updater->Playlist Thumbnail Updater para que se descarguen solas
 las carátulas de la playlist que queramos.
 La otra, más LENTA y complicada, es meter a mano los THUMBNAILS de los sistemas que quieras en /storage/thumbnails, y ya se verán en las playlist.
@@ -171,9 +173,13 @@ por lo que no hay manera de que se vean los thumbnails aunque tengas el PNG con 
 PARA ESOS CASOS, renómbralo al nombre de la ROM. Por ejemplo, en el caso del "Demon's World" lo llamaríamos "demonwld.png".
 Pasa lo mismo con el Wonder Boy en MonsterLand, etc. 
 
+				SAMPLES
+
 ALGUNOS JUEGOS NECESITAN PACKS DE SAMPLES (dkong, dkongjr, mario...).
 Estos samples van en ~/system/fbneo/samples/
 HAY QUE REINICIAR ANTES DE QUE EMPIEZEN A FUNCIONAR, YA QUE EL SISTEMA LOS TIENE QUE MANDAR A "/tmp/system"
+
+				LOGO DE LAKKA
 
 Para cambiar el logo de Lakka durante el inicio, ponemos el PNG que queramos en la partición LAKKA, llamándolo "oemsplash.png" 
 Tiene que ser un PNG de 1920x1080, o no se mostrará. Como la pantalla es 4:3 (1024x768), nos conviene coger una imágen en 4:3
@@ -186,21 +192,29 @@ También podemos simplemente crear un archivo vacío con ese nombre y no se ver�
 "touch /media/manuel/LAKKA/oemsplash.png" desde el ordenador.
 Esto, junto con "vt.global_cursor_default=0 console=null" que tendremos en cmdline.txt, hará que no se vea nada durante el inicio. 
 
-PARA PONER SANGRE ROJA EN LOS METAL SLUG:
+				SANGRE ROJA EN LOS METAL SLUG
+
 -En modo MVS normal: Mantén presionado START durante unos segundos durante el juego para acceder al menú.
 -En modo UNIBIOS: Mantén presionados B+C+D durante la pantalla de inicio de la UNIBIOS.
 
-PARA EL CORE DE PC-ENGINE:
+				CORE DE PC-ENGINE
+
 -El core que debes usar es Geargrafx, que tiene soporte libretro upstream.
  Sólo tienes que poner en sus opciones el Aspect Ratio a 4:3 y ya va todo perfecto.
 -Si insistes en usar Beetle-PCE: Initial Scanline 10, Last Scanline 234.
 
-			NOTAS SOBRE JUEGOS CONCRETOS EN MAME
+				ELIMINAR ENTRADAS DE UNA PLAYLIST
+			
+Al seleccionar un juego de una playlist, nos debería dar la opción de eliminarlo, pero si no es así,
+ve a Settings → Playlists, busca "Allow Removing Playlist Entries" y ponlo a "All Playlists",
+y ya te tiene que salir.
+
+				NOTAS SOBRE JUEGOS CONCRETOS EN MAME
 
 El tbyahho necesita también konamigx.zip
 El Dragon's Lair aparece dos veces cuando escaneas las ROMs: sólo la segunda entrada funciona. Puedes simplemente eliminar la primera.
 
-			GHOSTS'N GOBLINS ENHANCED EN LAKKA
+				GHOSTS'N GOBLINS ENHANCED EN LAKKA
 
 NOTA PARA EL FUTURO: En futuras versiones de Lakka, cuando se actualice el core FBNeo,
 bastará con meter el gngenh.zip en /storage/roms/arcade, ir a IMPORT CONTENT y escanear el directorio
