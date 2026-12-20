@@ -172,6 +172,14 @@ OJO!!! Hay juegos con nombres rarísimos, como el "Demon's World (World) / Horro
 por lo que no hay manera de que se vean los thumbnails aunque tengas el PNG con el nombre adecuado.
 PARA ESOS CASOS, renómbralo al nombre de la ROM. Por ejemplo, en el caso del "Demon's World" lo llamaríamos "demonwld.png".
 Pasa lo mismo con el Wonder Boy en MonsterLand, etc. 
+--Y SI AÚN ASÍ HAY JUEGOS CUYA CARÁTULA NO SE VE, A PESAR DE TENER UN .PNG QUE SE LLAMA COMO LA ETIQUETA DEL JUEGO O
+  COMO SU ROMSET, EDITA LA PLAYLIST Y EN LA ENTRADA DEL JUEGO MIRA LA LÍNEA "db_name",
+  YA QUE SI POR EJEMPLO APARECE:
+  "db_name": "SNK - Neo Geo.lpl"
+  ...ENTONCES RETROARCH BUSCA LAS CARÁTURAS DE ESE JUEGO EN "~/thumbnails/SNK - Neo Geo/..."
+  Y SI APARECE ESTO OTRO TÍPICO DE JUEGOS QUE NO ESTÁN EN LA DATABASE NORMAL POR SER HOMEBREW O COSAS ASÍ:
+  "db_name": "neogeo.lpl"
+  ...ENTONCES RETROARCH BUSCA LAS CARÁTURAS DE ESE JUEGO EN "~/thumbnails/neogeo/..."
 
 				SAMPLES
 
