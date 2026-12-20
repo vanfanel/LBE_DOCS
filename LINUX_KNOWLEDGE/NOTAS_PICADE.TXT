@@ -195,12 +195,49 @@ PARA EL CORE DE PC-ENGINE:
  Sólo tienes que poner en sus opciones el Aspect Ratio a 4:3 y ya va todo perfecto.
 -Si insistes en usar Beetle-PCE: Initial Scanline 10, Last Scanline 234.
 
---NOTAS SOBRE JUEGOS CONCRETOS EN MAME--
+			NOTAS SOBRE JUEGOS CONCRETOS EN MAME
 
 El tbyahho necesita también konamigx.zip
 El Dragon's Lair aparece dos veces cuando escaneas las ROMs: sólo la segunda entrada funciona. Puedes simplemente eliminar la primera.
 
---CONECTAR LOS JOYSTICKS Y BOTONES DE 2 JUGADORES DIRECTAMENTE AL GPIO (PARA MÁQUINAS ARCADE GRANDES)--
+			GHOSTS'N GOBLINS ENHANCED EN LAKKA
+
+NOTA PARA EL FUTURO: En futuras versiones de Lakka, cuando se actualice el core FBNeo,
+bastará con meter el gngenh.zip en /storage/roms/arcade, ir a IMPORT CONTENT y escanear el directorio
+usando el DAT actualizado de FBNEO como si fuera un juego más, y ya debería poderse jugar a él.
+Ahora mismo, tal como están las cosas, el DAT de FBNEO está actualizado pero no el core FBNEO por lo que aunque
+nos salga en la lista tras escanear contra el DAT de FBNEO actualizado, luego el core nos da error de "unknown romset".
+
+CÓMO LO TENEMOS QUE HACER POR AHORA, HASTA QUE SE ACTUALICE EL CORE FBNEO:
+
+--Conseguimos el "gngenh.zip" que lo podemos generar en la página o bien bajarlo de retrogametalk.
+
+--Preparamos el zip con las dos ROMs parcheadas, es decir, las dos únicas ROMs que cambian:
+
+mkdir gng-patched
+cd gng-patched
+
+unzip gngenh.zip mm_c_03enh mm_c_05enh
+mv mm_c_03enh mm_c_03
+mv mm_c_05enh mm_c_05
+zip gng.zip mm_c_03 mm_c_05
+
+--Creamos el directorio de roms patched en Lakka:
+mkdir -p /storage/system/fbneo/patched
+
+--Metemos allí el zip con las roms parcheadas:
+scp gng.zip root@192.168.157.195:/storage/system/fbneo/patched/
+(Conservamos intacto el gng.zip original en el directorio habitual de juegos).
+
+--En Lakka, con el juego cargado, nos aseguramos de que esto está activado:
+Quick Menu → Core Options → Allow patched romsets → Enabled
+
+--¡¡¡MUY IMPORTANTE!!! Reiniciamos Lakka, porque si no, no ve el nuevo directorio que hemos creado ni sus archivos,
+  ya que lo que hace es montarlo en /tmp/system/fbneo/ durante el inicio.
+  
+--Lanzamos el Ghosts'n Goblins normal, y en la pantalla del título nos tendría que salir que es la versión "Enhanced 1.0".
+
+			CONECTAR LOS JOYSTICKS Y BOTONES DE 2 JUGADORES DIRECTAMENTE AL GPIO (PARA MÁQUINAS ARCADE GRANDES)
 
 En config.txt se carga el overlay gpio-keyboard, que es de propósito general, se conectar los pines siguiendo este esquema:
 https://discourse.osmc.tv/t/how-to-use-harware-buttons-on-raspberry-pi-zero-with-gpio-key/86594
