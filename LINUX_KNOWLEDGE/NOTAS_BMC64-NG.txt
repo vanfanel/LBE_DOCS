@@ -1,0 +1,17 @@
+ESCALADO A ENTEROS
+==================
+
+Simplemente tienes que seleccionar "Next V Integer Scale", ir dándole al intro hasta que cubra todo el alto de la pantalla,
+y "Next V Integer Scale" e ir dándole al intro hasta que quede la pantalla con un ratio PAL correcto
+(recuerda que el ratio en PAL de un C64 es un poco más ancho de 4:3).
+Al salir del menú, se auto-ajustará y deberías tener las scanlines sin patrones.
+
+Si quieres que se vea más grande, puedes quitar píxels del borde en "H Border (px)" y "V Border (px)"
+y luego volver a tocar "Next V Integer Scale" y "Next H Integer Scale".
+
+REPRODUCIR EMISORAS DE RADIO SID Y DEMOSCENE
+============================================
+
+Nos vamos a "Machine -> Switch -> Radio SID", elegimos "PAL 50Hz" y "1080p", y se reiniciará
+en el modo "Radio". Con derecha e izquierda seleccionamos la emisora.
+(Lógicamente, tenemos que tener la WIFI configurada).
