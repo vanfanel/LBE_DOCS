@@ -8505,7 +8505,10 @@ CC=clang CXX=clang++ bash tools/build_linux.sh <ROM del WaveRace64 con SHA1 508d
 (NOTA: ES MUY MUY MUY IMPORTANTE QUE COMPILEMOS CON CLANG TANTO LA HERRAMIENTA N64RECOMP COMO EL JUEGO EN SÍ,
  O SI NO FALLARÁ EL PROCESO EN VARIOS PUNTOS, Y CON ESTO NOS ASEGURAMOS DE QUE SEA ASÍ)
 
---Creamos el directorio del juego y metemos allí el ejecutable, la ROM y el directorio "assets" que viene con los sources.
+--Creamos el directorio del juego y metemos allí:
+-El ejecutable, que la compilación nos lo deja en "build-linux/WaveRace64Recomp"
+-La ROM que hemos usado antes
+-El directorio "build-linux/assets" (OJO!! NO el directorio "assets" que está en la raíz de los sources!!)
 
 GAMBARE GOEMON RECOMP (Goemon64, Mystical Ninja 64) en GNU/Linux
 ================================================================
