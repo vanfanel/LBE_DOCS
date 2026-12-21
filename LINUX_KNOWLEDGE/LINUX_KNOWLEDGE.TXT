@@ -8469,9 +8469,6 @@ cp *.o2r ~/mk64/
 WAVE RACE 64 RECOMP
 ===================
 
---Instalamos dependencias previas:
-sudo apt install python3.14-venv
-
 --Instalamos una dependencia que no está en mi Debian Testing actual (Forky) pero sí estaba en Debian Trixie
   por lo que tenemos que instalarla a mano:
 wget https://deb.debian.org/debian/pool/main/b/binutils-mipsen/binutils-mips-linux-gnu_2.46-3cross2_amd64.deb
@@ -8484,8 +8481,31 @@ sudo apt purge binutils-mips-linux-gnu
 --Clonamos su repo:
 git clone --recurse-submodules --depth 1 --shallow-submodules https://github.com/danielgomesvieira2000/wave-race-64-recomp
 
+--Instalamos una dependencia previa que permite instalar entornos virtuales de Phyton, AKA "venv".
+  No te preocupes porque es un entorno local al proyecto y desaparecerá al borrar el directorio de los sources.
+sudo apt install python3.14-venv
+
+--Ejecutamos un script que nos crea el entorno virtual de Python "venv" para este proyecto:
+bash tools/setup_linux.sh
+(NOTA: Este script podría instalarnos las dependencias que nos faltan si le pasamos "--install",
+ pero NO lo hagas porque mis dependencias de sistema las gestiono yo, no este script que instala
+ paquetes de Debian y nos la puede liar gorda, tú ejecútalo así sin parámetros para que te cree el
+ "venv" del proyecto y ya).
+
+--Instalamos dependencias dentro del entorno python virtual local del proyecto:
+./.venv/bin/python -m ensurepip --upgrade
+./.venv/bin/python -m pip install -r reference/wr64-decomp/tools/splat/requirements.txt
+
+--Corregimos una cosilla de la librería Robin Hood que le falta una cabecera y si no luego nos da error al compilar:
+sed -i '1i#include <stdint.h>' \
+lib/RecompFrontend/recompui/lib/RmlUi/Include/RmlUi/Core/Containers/robin_hood.h
+
 --Compilamos con:
-bash tools/build_linux.sh <ROM del WaveRace64 con SHA1 508dfc2d4caa42b6f6de5263d0aed5e44ac7966a>
+CC=clang CXX=clang++ bash tools/build_linux.sh <ROM del WaveRace64 con SHA1 508dfc2d4caa42b6f6de5263d0aed5e44ac7966a>
+(NOTA: ES MUY MUY MUY IMPORTANTE QUE COMPILEMOS CON CLANG TANTO LA HERRAMIENTA N64RECOMP COMO EL JUEGO EN SÍ,
+ O SI NO FALLARÁ EL PROCESO EN VARIOS PUNTOS, Y CON ESTO NOS ASEGURAMOS DE QUE SEA ASÍ)
+
+--Creamos el directorio del juego y metemos allí el ejecutable, la ROM y el directorio "assets" que viene con los sources.
 
 GAMBARE GOEMON RECOMP (Goemon64, Mystical Ninja 64) en GNU/Linux
 ================================================================
