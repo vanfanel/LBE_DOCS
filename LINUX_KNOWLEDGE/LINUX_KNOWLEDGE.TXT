@@ -8472,13 +8472,20 @@ WAVE RACE 64 RECOMP
 --Instalamos dependencias previas:
 sudo apt install python3.14-venv
 
+--Instalamos una dependencia que no está en mi Debian Testing actual (Forky) pero sí estaba en Debian Trixie
+  por lo que tenemos que instalarla a mano:
+wget https://deb.debian.org/debian/pool/main/b/binutils-mipsen/binutils-mips-linux-gnu_2.46-3cross2_amd64.deb
+sudo apt install -s ./binutils-mips-linux-gnu_2.46-3cross2_amd64.deb
+...Y si no nos da errores, lo instalamos de verdad (es lo mismo pero sin el "-s"):
+sudo apt install ./binutils-mips-linux-gnu_2.46-3cross2_amd64.deb
+...Y al acabar de compilar no te olvides de desinstalarlo:
+sudo apt purge binutils-mips-linux-gnu
+
 --Clonamos su repo:
 git clone --recurse-submodules --depth 1 --shallow-submodules https://github.com/danielgomesvieira2000/wave-race-64-recomp
 
---Ejecutamos esto para ver qué dependencias nos faltan en el sistema (NO las instala, tranquilo,
-  para eso tendrías que pasarle "--install" y no hace falta porque mis dependencias las gestiono yo,
-  no un script que me encuentro tirado en la calle):
-bash tools/setup_linux.sh
+--Compilamos con:
+bash tools/build_linux.sh <ROM del WaveRace64 con SHA1 508dfc2d4caa42b6f6de5263d0aed5e44ac7966a>
 
 GAMBARE GOEMON RECOMP (Goemon64, Mystical Ninja 64) en GNU/Linux
 ================================================================
