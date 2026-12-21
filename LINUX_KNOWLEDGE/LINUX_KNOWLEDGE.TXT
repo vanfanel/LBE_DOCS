@@ -8469,8 +8469,16 @@ cp *.o2r ~/mk64/
 WAVE RACE 64 RECOMP
 ===================
 
+--Instalamos dependencias previas:
+sudo apt install python3.14-venv
+
 --Clonamos su repo:
 git clone --recurse-submodules --depth 1 --shallow-submodules https://github.com/danielgomesvieira2000/wave-race-64-recomp
+
+--Ejecutamos esto para ver qué dependencias nos faltan en el sistema (NO las instala, tranquilo,
+  para eso tendrías que pasarle "--install" y no hace falta porque mis dependencias las gestiono yo,
+  no un script que me encuentro tirado en la calle):
+bash tools/setup_linux.sh
 
 GAMBARE GOEMON RECOMP (Goemon64, Mystical Ninja 64) en GNU/Linux
 ================================================================
