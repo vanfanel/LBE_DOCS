@@ -2530,7 +2530,7 @@ git clone --depth 1 https://github.com/alphanu1/daytona-arcade-recomp.git
  instala un montón de dependencias incluyendo MESA, Wayland, X11, etc, sin pedir confirmación, 
  y a continuación llama a "python3 scripts/setup.py").
 
---Creamos ~/daytona y metemos allí el ejecutable y el "daytona93.7z".
+--Creamos ~/daytona y metemos allí el ejecutable "daytona-93" y el "daytona93.7z".
   Lanzamos el ejecutable, y tendremos que escribir a mano la ruta del "daytona93.7z" en el campo de arriba,
   tras lo cual clickamos en "check" y ya podemos lanzarlo.
 
@@ -8465,6 +8465,12 @@ dentro de la categoría "CVars;" principal :
 cmake --build . --target ExtractAssets
 ...Y copiamos los archivos resultantes "mk64.o2r" y "spaghetti.o2r" al mismo directorio que el ejecutable (yo lo meto todo en "~/mk64"):
 cp *.o2r ~/mk64/
+
+WAVE RACE 64 RECOMP
+===================
+
+--Clonamos su repo:
+git clone --recurse-submodules --depth 1 --shallow-submodules https://github.com/danielgomesvieira2000/wave-race-64-recomp
 
 GAMBARE GOEMON RECOMP (Goemon64, Mystical Ninja 64) en GNU/Linux
 ================================================================
