@@ -8496,6 +8496,77 @@ bash tools/setup_linux.sh
 ./.venv/bin/python -m ensurepip --upgrade
 ./.venv/bin/python -m pip install -r reference/wr64-decomp/tools/splat/requirements.txt
 
+--Creamos el script "tools/fix_rsp_elf_symbols.py" que corrige la clasificación de los símbolos del microcódigo RSP,
+  con este contenido:
+  
+'PY'
+from pathlib import Path
+import subprocess
+import re
+import os
+
+elf = Path(__file__).resolve().parents[1] / "wr64.elf"
+data = bytearray(elf.read_bytes())
+
+if data[:6] != b"\x7fELF\x01\x02":
+    raise RuntimeError("Expected a big-endian ELF32 file")
+
+env = dict(os.environ, LC_ALL="C")
+
+sections = subprocess.check_output(
+    ["readelf", "-SW", str(elf)], text=True, env=env
+)
+
+match = re.search(
+    r"\]\s+\.symtab\s+SYMTAB\s+\S+\s+([0-9a-fA-F]+)\s+\S+\s+10\s",
+    sections
+)
+
+if not match:
+    raise RuntimeError("ELF symbol table not found")
+
+symtab = int(match.group(1), 16)
+
+names = {
+    prefix + "Text" + suffix
+    for prefix in ("gspFast3D", "aspMain", "rspboot")
+    for suffix in ("Start", "End")
+}
+
+symbols = subprocess.check_output(
+    ["readelf", "-Ws", str(elf)], text=True, env=env
+)
+
+found = set()
+
+for line in symbols.splitlines():
+    fields = line.split()
+    if len(fields) != 8 or fields[7] not in names:
+        continue
+
+    name = fields[7]
+    index = int(fields[0].rstrip(":"))
+    offset = symtab + index * 16 + 12
+    old_type = data[offset] & 0x0f
+
+    if old_type not in (1, 2):
+        raise RuntimeError(f"Unexpected symbol type: {name}")
+
+    if old_type == 2:
+        data[offset] = (data[offset] & 0xf0) | 1
+        print(f"{name}: FUNC -> OBJECT")
+
+    found.add(name)
+
+if found != names:
+    raise RuntimeError(f"Missing symbols: {names - found}")
+
+elf.write_bytes(data)
+PY
+
+--Modificamos el generador del proyecto para ejecutar nuestro script justo después de crear wr64.elf:
+sed -i '/shutil.copy2(DECOMP \/ "build" \/ "waverace64.us.rev1.elf", REPO \/ "wr64.elf")/a\    run(sys.executable, REPO / "tools" / "fix_rsp_elf_symbols.py")' tools/generate_game.py
+
 --Corregimos una cosilla de la librería Robin Hood que le falta una cabecera y si no luego nos da error al compilar:
 sed -i '1i#include <stdint.h>' lib/RecompFrontend/recompui/lib/RmlUi/Include/RmlUi/Core/Containers/robin_hood.h
 
