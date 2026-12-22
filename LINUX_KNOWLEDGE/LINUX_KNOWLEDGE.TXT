@@ -8580,6 +8580,14 @@ CC=clang CXX=clang++ bash tools/build_linux.sh <ROM del WaveRace64 con SHA1 508d
 -La ROM que hemos usado antes
 -El directorio "build-linux/assets" (OJO!! NO el directorio "assets" que está en la raíz de los sources!!)
 
+--SI PETA AL CABO DE UNOS SEGUNDOS DE JUEGO, asegúrate de tener así estos valores
+  en el fichero "~/.local/share/WaveRace64Recomp/water.json":
+
+"water_quality": "original",
+"water_ripples": "normal",
+"water_spray": "off",
+"water_style": "original"
+
 GAMBARE GOEMON RECOMP (Goemon64, Mystical Ninja 64) en GNU/Linux
 ================================================================
 NOTA: La documentación original está aquí --> https://github.com/klorfmorf/Goemon64Recomp/blob/modding/BUILDING.md
