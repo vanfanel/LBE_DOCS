@@ -8586,6 +8586,19 @@ CC=clang CXX=clang++ bash tools/build_linux.sh <ROM del WaveRace64 con SHA1 508d
 -La ROM que hemos usado antes
 -El directorio "build-linux/assets" (OJO!! NO el directorio "assets" que está en la raíz de los sources!!)
 
+--PARA TEXTURAS EN HD:
+-Clonamos el repo de las texturas (hay que hacer un clone sparse para que se descargue sólo eso):
+
+git clone --depth 1 --filter=blob:none --sparse https://github.com/elliotttate/wave-race-64-recomp wr64-hd-textures
+cd wr64-hd-textures
+git sparse-checkout set assets/textures/nano-banana-2
+
+-Creamos el pack:
+python3 tools/pack_mod.py assets/textures/nano-banana-2
+
+-Lo subimos a ~/n64/waverace/mods, y lo instalamos desde el menú del juego.
+ Quedará en ~/.local/share/WaveRace64Recomp/mods, y ya puedes borrar la copia de ~/n64/waverace/mods
+
 GAMBARE GOEMON RECOMP (Goemon64, Mystical Ninja 64) en GNU/Linux
 ================================================================
 NOTA: La documentación original está aquí --> https://github.com/klorfmorf/Goemon64Recomp/blob/modding/BUILDING.md
