@@ -8469,6 +8469,9 @@ cp *.o2r ~/mk64/
 WAVE RACE 64 RECOMP
 ===================
 
+--Clonamos su repo:
+git clone --recurse-submodules --depth 1 --shallow-submodules https://github.com/danielgomesvieira2000/wave-race-64-recomp
+
 --Instalamos una dependencia que no está en mi Debian Testing actual (Forky) pero sí estaba en Debian Trixie
   por lo que tenemos que instalarla a mano:
 wget https://deb.debian.org/debian/pool/main/b/binutils-mipsen/binutils-mips-linux-gnu_2.46-3cross2_amd64.deb
@@ -8477,9 +8480,6 @@ sudo apt install -s ./binutils-mips-linux-gnu_2.46-3cross2_amd64.deb
 sudo apt install ./binutils-mips-linux-gnu_2.46-3cross2_amd64.deb
 ...Y al acabar de compilar no te olvides de desinstalarlo:
 sudo apt purge binutils-mips-linux-gnu
-
---Clonamos su repo:
-git clone --recurse-submodules --depth 1 --shallow-submodules https://github.com/danielgomesvieira2000/wave-race-64-recomp
 
 --Instalamos una dependencia previa que permite instalar entornos virtuales de Phyton, AKA "venv".
   No te preocupes porque es un entorno local al proyecto y desaparecerá al borrar el directorio de los sources.
