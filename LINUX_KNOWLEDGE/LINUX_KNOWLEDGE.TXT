@@ -8570,6 +8570,12 @@ sed -i '/shutil.copy2(DECOMP \/ "build" \/ "waverace64.us.rev1.elf", REPO \/ "wr
 --Corregimos una cosilla de la librería Robin Hood que le falta una cabecera y si no luego nos da error al compilar:
 sed -i '1i#include <stdint.h>' lib/RecompFrontend/recompui/lib/RmlUi/Include/RmlUi/Core/Containers/robin_hood.h
 
+--Hacemos otra corrección en el threading de la lectura de mandos de SDL para que no se pete mientras jugamos
+  (Cuando mergeen mi PR al respecto, esto ya no hará falta):
+
+sed -i '/^#include <SDL.h>$/a #if defined(__linux__)\n#include <unistd.h>\n#endif' src/callbacks.cpp
+sed -i '/^void poll_input() {$/a #if defined(__linux__)\n    if (::gettid() != ::getpid()) {\n        return;\n    }\n#endif' src/callbacks.cpp
+
 --Compilamos con:
 CC=clang CXX=clang++ bash tools/build_linux.sh <ROM del WaveRace64 con SHA1 508dfc2d4caa42b6f6de5263d0aed5e44ac7966a>
 (NOTA: ES MUY MUY MUY IMPORTANTE QUE COMPILEMOS CON CLANG TANTO LA HERRAMIENTA N64RECOMP COMO EL JUEGO EN SÍ,
@@ -8579,14 +8585,6 @@ CC=clang CXX=clang++ bash tools/build_linux.sh <ROM del WaveRace64 con SHA1 508d
 -El ejecutable, que la compilación nos lo deja en "build-linux/WaveRace64Recomp"
 -La ROM que hemos usado antes
 -El directorio "build-linux/assets" (OJO!! NO el directorio "assets" que está en la raíz de los sources!!)
-
---SI PETA AL CABO DE UNOS SEGUNDOS DE JUEGO, asegúrate de tener así estos valores
-  en el fichero "~/.local/share/WaveRace64Recomp/water.json":
-
-"water_quality": "original",
-"water_ripples": "normal",
-"water_spray": "off",
-"water_style": "classic"
 
 GAMBARE GOEMON RECOMP (Goemon64, Mystical Ninja 64) en GNU/Linux
 ================================================================
