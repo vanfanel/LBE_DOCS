@@ -8482,7 +8482,7 @@ sudo apt install ./binutils-mips-linux-gnu_2.46-3cross2_amd64.deb
 sudo apt purge binutils-mips-linux-gnu
 
 --Instalamos una dependencia previa que permite instalar entornos virtuales de Phyton, AKA "venv".
-  No te preocupes porque es un entorno local al proyecto y desaparecerá al borrar el directorio de los sources.
+  (No te preocupes porque es un entorno local al proyecto y desaparecerá al borrar el directorio de los sources).
 sudo apt install python3.14-venv
 
 --Ejecutamos un script que nos crea el entorno virtual de Python "venv" para este proyecto:
@@ -8497,8 +8497,7 @@ bash tools/setup_linux.sh
 ./.venv/bin/python -m pip install -r reference/wr64-decomp/tools/splat/requirements.txt
 
 --Corregimos una cosilla de la librería Robin Hood que le falta una cabecera y si no luego nos da error al compilar:
-sed -i '1i#include <stdint.h>' \
-lib/RecompFrontend/recompui/lib/RmlUi/Include/RmlUi/Core/Containers/robin_hood.h
+sed -i '1i#include <stdint.h>' lib/RecompFrontend/recompui/lib/RmlUi/Include/RmlUi/Core/Containers/robin_hood.h
 
 --Compilamos con:
 CC=clang CXX=clang++ bash tools/build_linux.sh <ROM del WaveRace64 con SHA1 508dfc2d4caa42b6f6de5263d0aed5e44ac7966a>
