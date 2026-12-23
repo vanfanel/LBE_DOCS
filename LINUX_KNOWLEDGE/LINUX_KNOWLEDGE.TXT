@@ -11039,6 +11039,9 @@ cmake .. -DCMAKE_BUILD_TYPE=Release -DOPENFODDER_AUTO_FFMPEG=OFF -DOPENFODDER_EN
 Ahora, nos creamos ~/cf, y ahí:
 -Copiamos el ejecutable "openfodder"
 -Copiamos el archivo openfodder.ini.example a ~/cf/openfodder.ini y lo editamos a nuestro gusto.
+ Para filtrado bilineal, añadimos en la sección "[openfodder]" la línea "bilinear=true"
+ (En los comentarios del .ini dice que al quitar el escalado a enteros, se aplica filtrado bilineal directamente,
+  pero eso no es cierto).
 -Lanzamos el juego por primera vez y se bajará los datos que necesita a ~/cf/Data,
  o bien copiamos el directorio "Data" que viene con los sources en "Run/Data" a ~/cf/Data
 -Obtenemos los datos del Cannon Fodder de AMIGA. NO nos valen los datos de una instalación de WHDLOAD, los tenemos que extraer nosotros
