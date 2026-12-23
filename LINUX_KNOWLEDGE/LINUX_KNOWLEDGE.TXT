@@ -11015,20 +11015,32 @@ OJO!!! doom.sh debe empezar con #!/bin/bash en la primera línea, o no funcionar
 OPENFODDER, versión opensource de Cannon Fodder 1 y 2
 =====================================================
 
+--Instalamos dependencias previas:
+sudo apt install libgme-dev
+
 --Clonamos su repo:
 git clone --depth 1 --recurse-submodules https://github.com/OpenFodder/openfodder.git
+
+--Editamos CMakeLists.txt y eliminamos las líneas que detectan la BASURA de VCPKG:
+if(NOT VCPKG_TOOLCHAIN OR NOT VCPKG_MANIFEST_MODE)
+    message(FATAL_ERROR "OpenFodder requires the vcpkg toolchain in manifest mode. See COMPILING.md.")
+endif()
 
 --Configuramos con:
 mkdir b4
 cd b4
-cmake .. -DCMAKE_BUILD_TYPE=Release -DOPENFODDER_AUTO_FFMPEG=OFF \
--DCMAKE_CXX_FLAGS="-DNDEBUG -march=native -mtune=native"
+cmake .. -DCMAKE_BUILD_TYPE=Release -DOPENFODDER_AUTO_FFMPEG=OFF -DOPENFODDER_ENABLE_NETWORK=OFF \
+-DCMAKE_CXX_FLAGS="-DNDEBUG -march=native -mtune=native" \
+-DOPENFODDER_GME_INCLUDE_DIR=/usr/include \
+-DOPENFODDER_GME_LIBRARY_RELEASE=/usr/lib/x86_64-linux-gnu/libgme.so
+
+(NOTA: Lo de pasarle las rutas de los includes y librerías de GME lo tenemos que hacer porque no usamos VCPKG). 
 
 Ahora, nos creamos ~/cf, y ahí:
 -Copiamos el ejecutable "openfodder"
 -Copiamos el archivo openfodder.ini.example a ~/cf/openfodder.ini y lo editamos a nuestro gusto.
--Descomprimimos directamente los contenidos de un ZIP de datos del engine que está aquí:
-https://github.com/OpenFodder/data/releases
+-Lanzamos el juego por primera vez y se bajará los datos que necesita a ~/cf/Data,
+ o bien copiamos el directorio "Data" que viene con los sources en "Run/Data" a ~/cf/Data
 -Obtenemos los datos del Cannon Fodder de AMIGA. NO nos valen los datos de una instalación de WHDLOAD, los tenemos que extraer nosotros
 de un set de discos de AMIGA en IPF. Descargamos los IPF de AMIGA de aquí:
 https://edgeemu.net/browse-amiga-C.htm
