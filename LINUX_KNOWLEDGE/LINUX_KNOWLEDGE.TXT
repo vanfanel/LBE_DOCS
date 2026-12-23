@@ -2494,7 +2494,7 @@ NOTA:
 Instrucciones de: https://github.com/TwilitRealm/dusklight/blob/main/docs/building.md
 
 --Clonamos los últimos sources estables (mira en https://github.com/TwilitRealm/dusklight/releases para ver qué versión es):
-git clone -b v2.0.2 --recurse-submodules --depth 1 --shallow-submodules https://github.com/TwilitRealm/dusklight.git dusklight-v2.0.2
+git clone -b v2.0.4 --recurse-submodules --depth 1 --shallow-submodules https://github.com/TwilitRealm/dusklight.git dusklight-v2.0.4
 
 --Nos vamos al raíz de los sources y hacemos:
 
@@ -2505,7 +2505,7 @@ cmake --build --preset linux-default-relwithdebinfo
 
 --Creamos un directorio ~/twilight (o como queramos llamarlo) y metemos allí el ejecutable y los datos que vienen con los sources:
 mkdir ~/twilight
-build/linux-default-relwithdebinfo/dusklight ~/twilight/
+cp build/linux-default-relwithdebinfo/dusklight ~/twilight/
 cp -R res ~/twilight/
 
 --Metemos la ISO del Zelda:TP en el mismo directorio. La tienes en el disco duro de backup,
