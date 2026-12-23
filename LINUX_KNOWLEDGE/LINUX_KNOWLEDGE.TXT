@@ -2537,6 +2537,20 @@ git clone --depth 1 https://github.com/alphanu1/daytona-arcade-recomp.git
 --Para ponerlo en inglés y poner una moneda por partida, entramos el en menú de servicio con F2,
   y nos movemos con los botones de controlan la cámara en el mando.
 
+"Zelda: The Wind Waker" nativo en Linux
+=======================================
+
+--Nos bajamos la última release en .appimage de:
+https://github.com/chrissotraidis/bluewake/releases
+..Y le damos permisos de ejecución.
+
+--Le pasamos el disco con:
+./BlueWake-v[...] --disc "Legend of Zelda, The - The Wind Waker (USA, Canada).iso"
+
+--Si tienes el juego en .RVZ lo puedes convertir con "nodtool" (el ejecutable se
+   baja de https://github.com/encounter/nod/releases) así:
+nodtool-linux-x86_64 convert imágen.rvz imágen.iso
+
 Compilar Amiberry en GNU/Linux
 ==============================
 
