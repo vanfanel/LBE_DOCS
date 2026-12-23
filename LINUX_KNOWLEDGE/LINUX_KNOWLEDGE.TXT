@@ -8278,7 +8278,8 @@ NOTA: Para Pi5, usa -j2
 (No hace falta disco de swap. Y recuerda NO pasarle más de -j2, porque en la Pi5 fallará aunque le metas gigas y gigas de swap).
 
 PARA EXTRAER LOS DATOS DEL JUEGO PARA LA VERSIÓN DE SOH/LUS QUE ACABAMOS DE COMPILAR:
---Copiamos la ROM de No-Intro llamada "Legend of Zelda, The - Ocarina of Time (Europe) (GameCube).zip" a "roms/baserom.z64"
+--Copiamos la ROM de No-Intro llamada "Legend of Zelda, The - Ocarina of Time (Europe) (GameCube).zip",
+  y la copiamos al directorio "roms" de la raíz de los sources (el nombre del archivo .z64 da igual, se buscará por checksum).
 --En el mismo directorio donde acabamos de compilar el juego, hacemos:
 cmake --build . --target ExtractAssets -j10
 --Copiamos los archivos "oot.otr" y "soh.otr" al mismo directorio donde tenemos el ejecutable "soh.elf":
