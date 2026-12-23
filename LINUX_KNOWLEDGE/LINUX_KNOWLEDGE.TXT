@@ -8427,8 +8427,9 @@ que se crea solo en el directorio donde tienes el ejecutable.
 
 PARA QUE NO DE TIRONCILLOS EN WAYLAND+AdaptiveSync, limita la tasa de frames del juego a 60 y activa el VSYNC.
 
-MARIO KART 64 EN GNU/LINUX
-==========================
+MARIO KART 64 EN GNU/LINUX (SPAGHETTI KART)
+===========================================
+(NOTA: POR AHORA ES MEJOR USAR MARIO KART 64 RECOMP)
 
 --Clonamos la última versión estable (podemos ver cuál es el nombre de la última versión en https://github.com/HarbourMasters/SpaghettiKart/tags)
 git clone --recurse-submodules --depth 1 --shallow-submodules https://github.com/HarbourMasters/SpaghettiKart.git -b 1.0.0 SpaghettiKart-1.0.0
@@ -8717,8 +8718,8 @@ cp recompcontrollerdb.txt ~/n64/banjo/
   y ya puedes borrar el .rtz original.
   Tienes más MODS en: https://thunderstore.io/c/banjo-recompiled/
 
-MARIO KART 64 RECOMP
-====================
+MARIO KART 64 (MARIO KART 64 RECOMP)
+====================================
 INSTRUCCIONES PROCEDENTES DE AQUÍ:
 https://gitlab.com/sonicdcer/MarioKart64Recomp/blob/main/BUILDING.md
 
