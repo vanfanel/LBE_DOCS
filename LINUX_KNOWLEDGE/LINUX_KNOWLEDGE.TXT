@@ -2561,6 +2561,12 @@ nodtool-linux-x86_64 convert imágen.rvz imágen.iso
 https://github.com/ZeldaWWHDRecomp/ZeldaWWHDRecomp/releases
 ..Y le damos permisos de ejecución.
 
+--Nos bajamos el juego en .wua ya que es una imágen del juego para CEMU y está sin encriptar.
+  Está en los torrents de Minerva.
+  (Evitamos .wux y .wud porque necesitan un .key asociado). 
+
+--Arrancamos el ejecutable y le pasamos el .wua para que instale los datos, que quedarán en 
+
 Compilar Amiberry en GNU/Linux
 ==============================
 
