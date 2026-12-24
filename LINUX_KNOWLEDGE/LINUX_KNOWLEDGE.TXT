@@ -1112,7 +1112,7 @@ PARA DESINSTALAR, ya que no hay "make uninstall", hacemos:
 VAMOS CON DOSBOX-STAGING EN SÍ:
 
 --Clonamos los últimos sources estables (miramos la versión en https://github.com/dosbox-staging/dosbox-staging/tags):
-git clone --depth 1 -b v0.83.0 https://github.com/dosbox-staging/dosbox-staging.git dosbox-staging-v0.83.0
+git clone --depth 1 -b v0.83.1 https://github.com/dosbox-staging/dosbox-staging.git dosbox-staging-v0.83.1
 
 --Editamos CMakeLists.txt y buscamos:
   find_package(OpenGL REQUIRED)
@@ -2565,7 +2565,8 @@ https://github.com/ZeldaWWHDRecomp/ZeldaWWHDRecomp/releases
   Está en los torrents de Minerva.
   (Evitamos .wux y .wud porque necesitan un .key asociado). 
 
---Arrancamos el ejecutable y le pasamos el .wua para que instale los datos, que quedarán en 
+--Arrancamos el ejecutable y le pasamos el .wua para que recompile e instale el juego.
+  Al acabar, tanto el ejecutable como los datos quedan en ~/.local/share/wwhd
 
 Compilar Amiberry en GNU/Linux
 ==============================
