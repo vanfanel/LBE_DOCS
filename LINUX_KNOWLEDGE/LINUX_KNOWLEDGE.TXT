@@ -2547,8 +2547,8 @@ https://github.com/chrissotraidis/bluewake/releases
 --Le pasamos el disco con:
 ./BlueWake-v[...] --disc "Legend of Zelda, The - The Wind Waker (USA, Canada).iso"
 
---Si tienes el juego en .RVZ lo puedes convertir con "nodtool" (el ejecutable se
-   baja de https://github.com/encounter/nod/releases) así:
+--Si tienes el juego en .RVZ lo puedes convertir con "nodtool"
+  (el ejecutable se baja directamente de https://github.com/encounter/nod/releases) así:
 nodtool-linux-x86_64 convert imágen.rvz imágen.iso
 
 --Los 16:9 se activan en la pestaña "Mods". Allí activa también el "Native cutscene framing",
