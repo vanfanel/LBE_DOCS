@@ -472,6 +472,10 @@ mount -o loop,offset=32256 dos622.vhd /mnt
 
 --Evitar "drifting" con joystick con DPAD digital solamente: Poner "Joystick Axes" a "Count 0+256".
 
+--Para tener sonido y música en SQ5 y SQ1VGA, usa el parcheador "GOSIERRA.EXE".
+  En el caso del SQ5 basta con ejecutar GOSIERRA.EXE en el directorio del juego.
+  En el caso del SQ1VGA, tienes que pasarle "SNDBLAST.DRV".
+
 --Parche para prevenir error "Divide by zero" en Monkey Island EGA en castellano con CPUs rápidas,
   para ser aplicado sobre el MONKEY.EXE EGA en castellano con SHA-1:
   18dd981f3b9eefc0ee184870cc6a31d2310e76f3 
